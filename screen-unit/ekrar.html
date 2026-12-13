@@ -131,6 +131,22 @@
 
 
     }
+    .case-number {
+    display: block;
+    width: 100%;
+    min-height: 30px;
+    border: none;
+    border-bottom: 1px solid #444;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    resize: none;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font: inherit;
+    padding: 5px 0;
+    box-sizing: border-box;
+}
   </style>
 </head>
 
@@ -143,7 +159,15 @@
     <p class="center">تحية طيبة وبعد... </p>
 
     <p>مقدمه لسيادتكم / <input type="text" placeholder="أدخل اسم المحامى او اسم مقدم الطلب بنفسه "></p>
-p>في القضية رقم / <input type="text" placeholder="أدخل رقم القضية الجزئى"></p>
+<!-- <p>في القضية رقم / <input type="text" placeholder="أدخل رقم القضية الجزئى"></p> -->
+    <p>
+    في القضية رقم /
+    <textarea
+        placeholder="أدخل رقم القضية الجزئى"
+        class="case-number"
+        rows="1"
+    ></textarea>
+</p>
     <p>لإسترداد مبلغ / <input type="text" placeholder="أدخل المبلغ المطلوب"></p>
 
     <p>⮱ الإســم "رباعي" / <input type="text" placeholder="الاسم الرباعي"></p>
@@ -185,7 +209,12 @@ p>في القضية رقم / <input type="text" placeholder="أدخل رقم ا�
     e.target.value = formatted;
   });
 
+const caseNumber = document.querySelector('.case-number');
 
+caseNumber.addEventListener('input', function () {
+    this.style.height = 'auto';
+    this.style.height = this.scrollHeight + 'px';
+});
 
 
 
