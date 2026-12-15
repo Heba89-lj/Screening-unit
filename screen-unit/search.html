@@ -75,7 +75,55 @@
 } 
 
 
+/* ===== نافذة التنويه ===== */
+.notice-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+}
 
+.notice-box {
+    background: white;
+    color: #17365d;
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.4);
+    font-family: "Cairo", sans-serif;
+}
+
+.notice-box h2 {
+    margin-top: 0;
+    color: #17365d;
+}
+
+.notice-box p {
+    line-height: 2;
+    font-size: 16px;
+    color: #333;
+}
+
+.notice-close {
+    background: #17365d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+.notice-close:hover {
+    background: #2a5298;
+}
 
 
   </style>
@@ -84,7 +132,22 @@
 <body>
  
 
+<!-- نافذة التنويه -->
+<div class="notice-overlay" id="noticeOverlay">
+    <div class="notice-box">
 
+        <h2>📢 تنويه هام</h2>
+
+        <p>
+
+                     يسعدنا تلقى طلباتكم واستفساراتكم والارفاقات الخاصة بكم حصرا يومى الاحد والثلاثاء من كل اسبوع نشكركم على حسن تعاونكم        </p>
+
+        <button class="notice-close" id="noticeClose">
+           متابعة
+        </button>
+
+    </div>
+</div>
 
 
   <div id="header"></div>
@@ -325,7 +388,13 @@ document.getElementById("agreeButton").addEventListener("click", () => {
 
 });
    // استمرار البحث بعد قراءة التنبيه
+// إغلاق نافذة التنويه
+const noticeOverlay = document.getElementById("noticeOverlay");
+const noticeClose = document.getElementById("noticeClose");
 
+noticeClose.addEventListener("click", function () {
+    noticeOverlay.style.display = "none";
+});
   </script>
 
 
