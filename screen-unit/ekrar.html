@@ -315,6 +315,13 @@ kids.addEventListener("input", function (e) {
       btnsContainer.style.display = "flex";
     });
   });
+   // إغلاق نافذة التنويه
+const noticeOverlay = document.getElementById("noticeOverlay");
+const noticeClose = document.getElementById("noticeClose");
+
+noticeClose.addEventListener("click", function () {
+    noticeOverlay.style.display = "none";
+});
 </script>
 </body>
 
