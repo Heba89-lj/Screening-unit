@@ -301,7 +301,7 @@ export default async function handler(req, res) {
     const token = await getGoogleAccessToken();
 
     const rows = await readBookingSheet(token);
-
+console.log("BOOKING ROWS:", JSON.stringify(rows));
     const slot = chooseBookingDate(rows, requestType);
 
     const booking = {
