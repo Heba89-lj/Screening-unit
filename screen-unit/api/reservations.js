@@ -10,7 +10,7 @@ const PRIVATE_KEY = process.env.RESERVATION_API_KEY;
 
 const LIMITS = {
   "طلب جديد": 5,
-  "طلب سابق": 15
+  "طلب سابق": 10
 };
 
 function normalize(value = "") {
