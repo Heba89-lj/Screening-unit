@@ -135,9 +135,28 @@ async function readBookingSheet(token) {
   return data.values?.slice(1) || [];
 }
 
+// async function findInspectionNumber(nationalId) {
+//   const url =
+//     `https://sheets.googleapis.com/v4/spreadsheets/${OLD_SHEET_ID}/values/Sheet1?key=${GOOGLE_API_KEY}`;
+
+//   const response = await fetch(url);
+//   const data = await response.json();
+
+//   if (!response.ok || data.error) {
+//     throw new Error("تعذر الوصول إلى شيت البيانات القديمة");
+//   }
+
+//   const rows = data.values?.slice(1) || [];
+
+//   const match = rows.find(row =>
+//     normalize(row[2] || "") === normalize(nationalId)
+//   );
+
+//   return match ? String(match[0] || "") : "";
+// }
 async function findInspectionNumber(nationalId) {
   const url =
-    `https://sheets.googleapis.com/v4/spreadsheets/${OLD_SHEET_ID}/values/Sheet1?key=${GOOGLE_API_KEY}`;
+    `https://sheets.googleapis.com/v4/spreadsheets/${OLD_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:O")}?key=${GOOGLE_API_KEY}`;
 
   const response = await fetch(url);
   const data = await response.json();
@@ -152,9 +171,8 @@ async function findInspectionNumber(nationalId) {
     normalize(row[2] || "") === normalize(nationalId)
   );
 
-  return match ? String(match[0] || "") : "";
+  return match ? String(match[14] || "").trim() : "";
 }
-
 async function saveBooking(token, booking) {
   const url =
     `https://sheets.googleapis.com/v4/spreadsheets/${BOOKING_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:G")}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
