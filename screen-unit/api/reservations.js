@@ -8,11 +8,12 @@ const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY;
 const SERVICE_EMAIL = process.env.CLIENT_EMAIL;
 const PRIVATE_KEY = process.env.RESERVATION_API_KEY;
 
-const LIMITS = {
-  "طلب جديد": 5,
-  "طلب سابق": 10
-};
-
+// const LIMITS = {
+//   "طلب جديد": 5,
+//   "طلب سابق": 10
+// };
+const DAILY_TOTAL_LIMIT = 20;
+const NEW_REQUEST_LIMIT = 5;
 function normalize(value = "") {
   const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
   const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
@@ -205,35 +206,9 @@ async function saveBooking(token, booking) {
   return data;
 }
 
-function chooseBookingDate(rows, requestType) {
-  const today = getEgyptToday();
-  const limit = LIMITS[requestType];
-
-  for (let offset = 0; offset < 30; offset++) {
-    const date = nextDate(today, offset);
-    const info = getDateInfo(date);
-
-    if (info.day !== 0 && info.day !== 2) {
-      continue;
-    }
-
-    const sameDay = rows.filter(row =>
-      String(row[3] || "").trim() === date &&
-      String(row[6] || "").trim() === requestType
-    );
-
-    if (sameDay.length < limit) {
-      return {
-        ...info,
-        queueNumber: sameDay.length + 1
-      };
-    }
-  }
-
-  throw new Error("لا توجد مواعيد حجز متاحة حاليًا");
-}
 // function chooseBookingDate(rows, requestType) {
 //   const today = getEgyptToday();
+//   const limit = LIMITS[requestType];
 
 //   for (let offset = 0; offset < 30; offset++) {
 //     const date = nextDate(today, offset);
@@ -244,35 +219,61 @@ function chooseBookingDate(rows, requestType) {
 //     }
 
 //     const sameDay = rows.filter(row =>
-//       String(row[3] || "").trim() === date
+//       String(row[3] || "").trim() === date &&
+//       String(row[6] || "").trim() === requestType
 //     );
 
-//     // إجمالي الحجوزات في اليوم
-//     if (sameDay.length >= DAILY_TOTAL_LIMIT) {
-//       continue;
+//     if (sameDay.length < limit) {
+//       return {
+//         ...info,
+//         queueNumber: sameDay.length + 1
+//       };
 //     }
-
-//     // عدد الطلبات الجديدة في اليوم
-//     const newRequests = sameDay.filter(row =>
-//       String(row[6] || "").trim() === "طلب جديد"
-//     ).length;
-
-//     // منع تجاوز 5 طلبات جديدة
-//     if (
-//       requestType === "طلب جديد" &&
-//       newRequests >= NEW_REQUEST_LIMIT
-//     ) {
-//       continue;
-//     }
-
-//     return {
-//       ...info,
-//       queueNumber: sameDay.length + 1
-//     };
 //   }
 
 //   throw new Error("لا توجد مواعيد حجز متاحة حاليًا");
 // }
+function chooseBookingDate(rows, requestType) {
+  const today = getEgyptToday();
+
+  for (let offset = 0; offset < 30; offset++) {
+    const date = nextDate(today, offset);
+    const info = getDateInfo(date);
+
+    if (info.day !== 0 && info.day !== 2) {
+      continue;
+    }
+
+    const sameDay = rows.filter(row =>
+      String(row[3] || "").trim() === date
+    );
+
+    // إجمالي الحجوزات في اليوم
+    if (sameDay.length >= DAILY_TOTAL_LIMIT) {
+      continue;
+    }
+
+    // عدد الطلبات الجديدة في اليوم
+    const newRequests = sameDay.filter(row =>
+      String(row[6] || "").trim() === "طلب جديد"
+    ).length;
+
+    // منع تجاوز 5 طلبات جديدة
+    if (
+      requestType === "طلب جديد" &&
+      newRequests >= NEW_REQUEST_LIMIT
+    ) {
+      continue;
+    }
+
+    return {
+      ...info,
+      queueNumber: sameDay.length + 1
+    };
+  }
+
+  throw new Error("لا توجد مواعيد حجز متاحة حاليًا");
+}
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
@@ -318,7 +319,8 @@ export default async function handler(req, res) {
       });
     }
 
-    if (!LIMITS[requestType]) {
+    // if (!LIMITS[requestType]) {
+    if (!["طلب جديد", "طلب سابق"].includes(requestType)) {
       return res.status(400).json({
         ok: false,
         message: "نوع الطلب غير صحيح"
