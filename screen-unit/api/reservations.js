@@ -136,25 +136,7 @@ async function readBookingSheet(token) {
   return data.values?.slice(1) || [];
 }
 
-// async function findInspectionNumber(nationalId) {
-//   const url =
-//     `https://sheets.googleapis.com/v4/spreadsheets/${OLD_SHEET_ID}/values/Sheet1?key=${GOOGLE_API_KEY}`;
 
-//   const response = await fetch(url);
-//   const data = await response.json();
-
-//   if (!response.ok || data.error) {
-//     throw new Error("تعذر الوصول إلى شيت البيانات القديمة");
-//   }
-
-//   const rows = data.values?.slice(1) || [];
-
-//   const match = rows.find(row =>
-//     normalize(row[2] || "") === normalize(nationalId)
-//   );
-
-//   return match ? String(match[0] || "") : "";
-// }
 async function findInspectionNumber(nationalId) {
   const url =
     `https://sheets.googleapis.com/v4/spreadsheets/${OLD_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:O")}?key=${GOOGLE_API_KEY}`;
@@ -206,33 +188,7 @@ async function saveBooking(token, booking) {
   return data;
 }
 
-// function chooseBookingDate(rows, requestType) {
-//   const today = getEgyptToday();
-//   const limit = LIMITS[requestType];
 
-//   for (let offset = 0; offset < 30; offset++) {
-//     const date = nextDate(today, offset);
-//     const info = getDateInfo(date);
-
-//     if (info.day !== 0 && info.day !== 2) {
-//       continue;
-//     }
-
-//     const sameDay = rows.filter(row =>
-//       String(row[3] || "").trim() === date &&
-//       String(row[6] || "").trim() === requestType
-//     );
-
-//     if (sameDay.length < limit) {
-//       return {
-//         ...info,
-//         queueNumber: sameDay.length + 1
-//       };
-//     }
-//   }
-
-//   throw new Error("لا توجد مواعيد حجز متاحة حاليًا");
-// }
 function chooseBookingDate(rows, requestType) {
   const today = getEgyptToday();
 
