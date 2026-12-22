@@ -5,8 +5,8 @@ const OLD_SHEET_ID = process.env.SHEET_ID;
 const BOOKING_SHEET_ID = process.env.BOOKING_SHEET_ID;
 const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY;
 
-const SERVICE_EMAIL = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
-const PRIVATE_KEY = process.env.GOOGLE_PRIVATE_KEY;
+const SERVICE_EMAIL = process.env.CLIENT_EMAIL;
+const PRIVATE_KEY = process.env.RESERVATION_API_KEY;
 
 const LIMITS = {
   "طلب جديد": 5,
