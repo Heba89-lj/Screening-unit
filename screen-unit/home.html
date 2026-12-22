@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="manifest" href="manifest.json">
+  <!-- <link rel="manifest" href="manifest.json"> -->
   <meta name="theme-color" content="#000000">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
@@ -579,17 +579,17 @@ animation: iconPulse 1.1s infinite;}
       })
       .catch(error => console.error('خطأ في تحميل الهيدر:', error));
 
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(registrations => {
-        for (let registration of registrations) {
-          registration.unregister();
-        }
-      }).then(() => {
-        navigator.serviceWorker.register('./service-worker.js')
-          .then(() => console.log('✅ Service Worker Registered من جديد'))
-          .catch(err => console.error('❌ فشل التسجيل:', err));
-      });
-    }
+    // if ('serviceWorker' in navigator) {
+    //   navigator.serviceWorker.getRegistrations().then(registrations => {
+    //     for (let registration of registrations) {
+    //       registration.unregister();
+    //     }
+    //   }).then(() => {
+    //     navigator.serviceWorker.register('./service-worker.js')
+    //       .then(() => console.log('✅ Service Worker Registered من جديد'))
+    //       .catch(err => console.error('❌ فشل التسجيل:', err));
+    //   });
+    // }
     // **********************
     const toggleChat=document.getElementById("toggleChat");
 const chatBox=document.getElementById("chatBox");
