@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حجز رقم دور - منظومة الفحص المتنوع</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <input class="step-radio" type="radio" name="navStep" id="nav-welcome" checked />
+  <input class="step-radio" type="radio" name="navStep" id="nav-choice" />
+  <input class="step-radio" type="radio" name="navStep" id="nav-new" />
+  <input class="step-radio" type="radio" name="navStep" id="nav-reg" />
+  <input class="step-radio" type="radio" name="navStep" id="nav-receipt" />
+
+  <div class="container">
+    <div class="header">
+      <div class="logo-box">
+        <svg class="court-logo-svg" viewBox="0 0 100 100" aria-label="شعار محكمة">
+          <circle cx="50" cy="50" r="46" fill="#0b3b60" stroke="#c59b27" stroke-width="4" />
+          <path d="M50 20v54M32 74h36M28 36h44" stroke="#e5be4c" stroke-width="4" stroke-linecap="round" />
+          <path d="M28 36l-10 18h20zM72 36l-10 18h20z" fill="none" stroke="#e5be4c" stroke-width="3" />
+          <path d="M18 54a10 7 0 0 0 20 0zM62 54a10 7 0 0 0 20 0z" fill="#c59b27" />
+        </svg>
+      </div>
+      <h1>حجز رقم دور - منظومة الفحص المتنوع</h1>
+      <p>نيابة الشئون الاقتصادية وغسل الأموال بالإسكندرية</p>
+    </div>
+
+    <div class="card">
+      <div id="stepWelcome" class="step">
+        <div class="welcome-box">
+          <h2>الخدمة الإلكترونية لحجز الأدوار</h2>
+          <p>للحصول على رقم الدور وإصدار إيصال الحجز الرسمي، يرجى الضغط على الزر أدناه.</p>
+          <label for="nav-choice" class="primary-btn" onclick="goToStep('choice')">اضغط هنا لحجز رقم دور</label>
+        </div>
+      </div>
+
+      <div id="stepChoice" class="step">
+        <p class="choice-title">اختر نوع الطلب</p>
+        <div class="choice-grid">
+          <label for="nav-new" class="choice-btn" onclick="resetFormState(); goToStep('new');">طلب جديد</label>
+          <label for="nav-reg" class="choice-btn" onclick="resetFormState(); goToStep('reg');">طلب سابق (مسجل)</label>
+        </div>
+      </div>
+
+      <div id="stepForm" class="step">
+        <div class="selected-badge">
+          <span>
+            نوع الطلب:
+            <strong class="type-label-new">طلب جديد</strong>
+            <strong class="type-label-reg">طلب سابق (مسجل)</strong>
+          </span>
+          <label for="nav-choice" class="link-btn" onclick="resetFormState(); goToStep('choice');">تغيير</label>
+        </div>
+
+        <div id="bookingForm">
+          <div class="field">
+            <label class="field-label" for="nationalId">الرقم القومي (14 رقماً)</label>
+            <input
+              id="nationalId"
+              name="nationalId"
+              type="text"
+              inputmode="numeric"
+              maxlength="14"
+              placeholder="أدخل الرقم القومي بالعربية أو الإنجليزية"
+              oninput="handleIdInput(this)"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();submitBooking();}"
+            />
+          </div>
+          <div class="field">
+            <label class="field-label" for="phoneNumber">رقم التليفون (11 رقماً)</label>
+            <input
+              id="phoneNumber"
+              name="phoneNumber"
+              type="text"
+              inputmode="tel"
+              maxlength="11"
+              placeholder="مثال: 01012345678"
+              oninput="handlePhoneInput(this)"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();submitBooking();}"
+            />
+          </div>
+          <button id="submitBtn" class="primary-btn" type="button" onclick="submitBooking()">تأكيد الحجز وإصدار الإيصال</button>
+        </div>
+
+        <div id="errorBox" class="alert"></div>
+      </div>
+
+      <div id="stepReceipt" class="step">
+        <div class="receipt">
+          <div class="receipt-banner">
+            <svg class="court-logo-svg" viewBox="0 0 100 100" aria-label="شعار محكمة">
+              <circle cx="50" cy="50" r="46" fill="#0b3b60" stroke="#c59b27" stroke-width="4" />
+              <path d="M50 20v54M32 74h36M28 36h44" stroke="#e5be4c" stroke-width="4" stroke-linecap="round" />
+              <path d="M28 36l-10 18h20zM72 36l-10 18h20z" fill="none" stroke="#e5be4c" stroke-width="3" />
+              <path d="M18 54a10 7 0 0 0 20 0zM62 54a10 7 0 0 0 20 0z" fill="#c59b27" />
+            </svg>
+            <div>
+              <p class="receipt-banner-title">إيصال حجز رقم دور رسمي</p>
+              <div class="receipt-banner-sub">نيابة الشئون الاقتصادية وغسل الأموال بالإسكندرية</div>
+            </div>
+          </div>
+
+          <div class="receipt-body">
+            <div class="queue-hero">
+              <div class="queue-hero-label">رقم الدور المخصص</div>
+              <div class="queue-hero-number" id="rQueue">-</div>
+            </div>
+
+            <div class="receipt-rows">
+              <div class="receipt-row">
+                <span class="receipt-key">
+                  <svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                  التاريخ
+                </span>
+                <span class="receipt-val rtl-value" id="rDate"></span>
+              </div>
+
+              <div class="receipt-row">
+                <span class="receipt-key">
+                  <svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6M8 13h8M8 17h5" />
+                  </svg>
+                  نوع الطلب
+                </span>
+                <span class="receipt-val rtl-value" id="rType"></span>
+              </div>
+
+              <div id="inspectionRow" class="receipt-row" style="display: none;">
+                <span class="receipt-key">
+                  <svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M21 21l-4.35-4.35" />
+                  </svg>
+                  رقم الفحص
+                </span>
+                <span class="receipt-val rtl-value" id="rInspection"></span>
+              </div>
+
+              <div class="receipt-row">
+                <span class="receipt-key">
+                  <svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                    <path d="M6 10h4M6 14h8M16 10h2" />
+                  </svg>
+                  الرقم القومي
+                </span>
+                <span class="receipt-val" id="rNationalId"></span>
+              </div>
+
+              <div class="receipt-row">
+                <span class="receipt-key">
+                  <svg class="row-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  رقم التليفون
+                </span>
+                <span class="receipt-val" id="rPhone"></span>
+              </div>
+            </div>
+
+            <div class="receipt-cut"></div>
+
+            <div class="validity">
+              <svg class="row-icon" style="color: #8a6400;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <span>الرقم صالح حتى الساعة ١ ظهرا</span>
+            </div>
+
+            <div class="qr-box" id="qrBox">
+              <div class="qr-canvas-wrap" id="qrContainer" aria-label="رمز QR الخاص بالإيصال"></div>
+              <div class="qr-caption">امسح الرمز للتحقق من حالة الطلب وتاريخ الحجز</div>
+              <div class="qr-payload-preview" id="qrSummaryText"></div>
+            </div>
+
+            <div class="receipt-footer">
+              تم الطباعة من منظومة الفحص المتنوع لنيابة الشئون الاقتصادية وغسل الاموال بالإسكندرية
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="print-btn" onclick="window.print()">طباعة الإيصال</button>
+          <label for="nav-choice" class="secondary-btn" onclick="startNewBooking(); goToStep('choice');">حجز جديد</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./booking.js" defer></script>
+</body>
+</html>
