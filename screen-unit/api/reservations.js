@@ -25,19 +25,29 @@ function normalize(value = "") {
     .trim();
 }
 
-function getEgyptToday() {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Africa/Cairo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit"
-  }).formatToParts(new Date());
+// function getEgyptToday() {
+//   const parts = new Intl.DateTimeFormat("en-CA", {
+//     timeZone: "Africa/Cairo",
+//     year: "numeric",
+//     month: "2-digit",
+//     day: "2-digit"
+//   }).formatToParts(new Date());
 
-  const get = type => parts.find(p => p.type === type).value;
+//   const get = type => parts.find(p => p.type === type).value;
 
-  return `${get("year")}-${get("month")}-${get("day")}`;
+//   return `${get("year")}-${get("month")}-${get("day")}`;
+// }
+function isAfterBookingDeadline() {
+  const now = new Date();
+
+  const egyptTime = new Date(
+    now.toLocaleString("en-US", {
+      timeZone: "Africa/Cairo"
+    })
+  );
+
+  return egyptTime.getHours() >= 13;
 }
-
 function getDateInfo(dateString) {
   const [year, month, day] = dateString.split("-").map(Number);
 
@@ -190,8 +200,12 @@ async function saveBooking(token, booking) {
 
 
 function chooseBookingDate(rows, requestType) {
-  const today = getEgyptToday();
+  // const today = getEgyptToday();
+let today = getEgyptToday();
 
+if (isAfterBookingDeadline()) {
+  today = nextDate(today, 1);
+}
   for (let offset = 0; offset < 30; offset++) {
     const date = nextDate(today, offset);
     const info = getDateInfo(date);
