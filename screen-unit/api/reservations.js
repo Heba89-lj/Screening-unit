@@ -656,9 +656,10 @@ async function findInspectionNumber(nationalId) {
   return match ? String(match[14] || "").trim() : "";
 }
 async function saveBooking(token, booking) {
-  const url =
-    https://sheets.googleapis.com/v4/spreadsheets/${BOOKING_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:G")}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS;
-
+  // const url =
+  //   `https://sheets.googleapis.com/v4/spreadsheets/${BOOKING_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:G")}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS;
+const url =
+ `https://sheets.googleapis.com/v4/spreadsheets/${BOOKING_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:G")}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
   const response = await fetch(url, {
     method: "POST",
     headers: {
