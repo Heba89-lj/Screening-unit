@@ -255,10 +255,20 @@ function chooseBookingDate(rows, requestType) {
       continue;
     }
 
-    const sameDay = rows.filter(row =>
-      String(row[3] || "").trim() === date
-    );
+    const sameDay = rows.filter(row => {
+  const cellDate = row[3];
 
+  let bookingDate = "";
+
+  if (!isNaN(Number(cellDate)) && cellDate !== "") {
+    const d = new Date(Date.UTC(1899, 11, 30) + Number(cellDate) * 86400000);
+    bookingDate = d.toISOString().slice(0, 10);
+  } else {
+    bookingDate = String(cellDate || "").trim();
+  }
+
+  return bookingDate === date;
+});
     // إجمالي الحجوزات في اليوم
     if (sameDay.length >= DAILY_TOTAL_LIMIT) {
       continue;
