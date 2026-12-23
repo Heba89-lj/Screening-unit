@@ -618,7 +618,7 @@ async function getGoogleAccessToken() {
 
 async function readBookingSheet(token) {
   const url =
-    https://sheets.googleapis.com/v4/spreadsheets/${BOOKING_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:G")};
+    `https://sheets.googleapis.com/v4/spreadsheets/${BOOKING_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:G")}`;
 
   const response = await fetch(url, {
     headers: {
@@ -638,7 +638,7 @@ async function readBookingSheet(token) {
 
 async function findInspectionNumber(nationalId) {
   const url =
-    https://sheets.googleapis.com/v4/spreadsheets/${OLD_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:O")}?key=${GOOGLE_API_KEY};
+    `https://sheets.googleapis.com/v4/spreadsheets/${OLD_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:O")}?key=${GOOGLE_API_KEY}`;
 
   const response = await fetch(url);
   const data = await response.json();
