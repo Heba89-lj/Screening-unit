@@ -261,6 +261,71 @@ if (isAfterBookingDeadline()) {
 
   throw new Error("لا توجد مواعيد حجز متاحة حاليًا");
 }
+const REDIS_URL = process.env.KV_REST_API_URL;
+const REDIS_TOKEN = process.env.KV_REST_API_TOKEN;
+
+const LOCK_KEY = "screening-booking-lock";
+const LOCK_TTL = 300000;
+
+async function redisCommand(command) {
+  const response = await fetch(REDIS_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${REDIS_TOKEN}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(command)
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.error) {
+    throw new Error("تعذر الاتصال بنظام تأمين الحجز");
+  }
+
+  return data.result;
+}
+
+async function acquireBookingLock() {
+  const lockToken = crypto.randomUUID();
+
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const result = await redisCommand([
+      "SET",
+      LOCK_KEY,
+      lockToken,
+      "NX",
+      "PX",
+      LOCK_TTL
+    ]);
+
+    if (result === "OK") {
+      return lockToken;
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 400));
+  }
+
+  throw new Error("يوجد حجز آخر جارٍ تنفيذه، حاول مرة أخرى");
+}
+
+async function releaseBookingLock(lockToken) {
+  const script = `
+    if redis.call("GET", KEYS[1]) == ARGV[1] then
+      return redis.call("DEL", KEYS[1])
+    else
+      return 0
+    end
+  `;
+
+  await redisCommand([
+    "EVAL",
+    script,
+    "1",
+    LOCK_KEY,
+    lockToken
+  ]);
+}
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
@@ -327,28 +392,59 @@ export default async function handler(req, res) {
       }
     }
 
-    const token = await getGoogleAccessToken();
+//     const token = await getGoogleAccessToken();
 
-    const rows = await readBookingSheet(token);
-console.log("BOOKING ROWS:", JSON.stringify(rows));
-    const slot = chooseBookingDate(rows, requestType);
+//     const rows = await readBookingSheet(token);
+// console.log("BOOKING ROWS:", JSON.stringify(rows));
+//     const slot = chooseBookingDate(rows, requestType);
 
-    const booking = {
-      queueNumber: slot.queueNumber,
-      nationalId: id,
-      phoneNumber: phone,
-      date: slot.date,
-      dayName: slot.dayName,
-      requestType,
-      inspectionNumber
-    };
+//     const booking = {
+//       queueNumber: slot.queueNumber,
+//       nationalId: id,
+//       phoneNumber: phone,
+//       date: slot.date,
+//       dayName: slot.dayName,
+//       requestType,
+//       inspectionNumber
+//     };
 
-    await saveBooking(token, booking);
+//     await saveBooking(token, booking);
+const token = await getGoogleAccessToken();
 
-    return res.status(200).json({
-      ok: true,
-      ...booking
-    });
+if (!REDIS_URL || !REDIS_TOKEN) {
+  throw new Error("إعدادات تأمين الحجز غير مكتملة");
+}
+
+const lockToken = await acquireBookingLock();
+
+try {
+  const rows = await readBookingSheet(token);
+
+  console.log("BOOKING ROWS:", JSON.stringify(rows));
+
+  const slot = chooseBookingDate(rows, requestType);
+
+  const booking = {
+    queueNumber: slot.queueNumber,
+    nationalId: id,
+    phoneNumber: phone,
+    date: slot.date,
+    dayName: slot.dayName,
+    requestType,
+    inspectionNumber
+  };
+
+  await saveBooking(token, booking);
+
+  return res.status(200).json({
+    ok: true,
+    ...booking
+  });
+
+} finally {
+  await releaseBookingLock(lockToken);
+}
+    
 
   } catch (error) {
     console.error("Reservation API error:", error);
