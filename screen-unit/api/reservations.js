@@ -8,10 +8,7 @@ const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY;
 const SERVICE_EMAIL = process.env.CLIENT_EMAIL;
 const PRIVATE_KEY = process.env.RESERVATION_API_KEY;
 
-// const LIMITS = {
-//   "طلب جديد": 5,
-//   "طلب سابق": 10
-// };
+
 const DAILY_TOTAL_LIMIT = 20;
 const NEW_REQUEST_LIMIT = 5;
 function normalize(value = "") {
@@ -37,17 +34,20 @@ function normalize(value = "") {
 
 //   return `${get("year")}-${get("month")}-${get("day")}`;
 // }
-function isAfterBookingDeadline() {
-  const now = new Date();
 
-  const egyptTime = new Date(
-    now.toLocaleString("en-US", {
-      timeZone: "Africa/Cairo"
-    })
-  );
+function getEgyptToday() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Cairo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
 
-  return egyptTime.getHours() >= 13;
+  const get = type => parts.find(p => p.type === type).value;
+
+  return `${get("year")}-${get("month")}-${get("day")}`;
 }
+
 function getDateInfo(dateString) {
   const [year, month, day] = dateString.split("-").map(Number);
 
@@ -69,7 +69,24 @@ function getDateInfo(dateString) {
     day: date.getUTCDay()
   };
 }
+function isAfterBookingDeadline() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Cairo",
+    weekday: "short",
+    hour: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
 
+  const get = type => parts.find(p => p.type === type).value;
+
+  const weekday = get("weekday");
+  const hour = Number(get("hour"));
+
+  return (
+    (weekday === "Sun" || weekday === "Tue") &&
+    hour >= 13
+  );
+}
 function nextDate(dateString, offset) {
   const [year, month, day] = dateString.split("-").map(Number);
 
