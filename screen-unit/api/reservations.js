@@ -457,7 +457,6 @@
 // }
 
 
-
 import crypto from "crypto";
 
 const OLD_SHEET_ID = process.env.SHEET_ID;
@@ -622,7 +621,7 @@ async function readBookingSheet(token) {
 
   const response = await fetch(url, {
     headers: {
-      Authorization: Bearer ${token}
+      Authorization: `Bearer ${token}`
     }
   });
 
@@ -663,7 +662,7 @@ const url =
   const response = await fetch(url, {
     method: "POST",
     headers: {
-      Authorization: Bearer ${token},
+      Authorization: `Bearer ${token}`,
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
