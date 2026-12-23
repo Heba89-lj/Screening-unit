@@ -496,16 +496,46 @@ function normalize(value = "") {
 
 //   return ${get("year")}-${get("month")}-${get("day")};
 // }
+function getEgyptToday() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Africa/Cairo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const get = type => parts.find(p => p.type === type).value;
+
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+// function isAfterBookingDeadline() {
+//   const now = new Date();
+
+//   const egyptTime = new Date(
+//     now.toLocaleString("en-US", {
+//       timeZone: "Africa/Cairo"
+//     })
+//   );
+
+//   return egyptTime.getHours() >= 13;
+// }
 function isAfterBookingDeadline() {
-  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Cairo",
+    weekday: "short",
+    hour: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
 
-  const egyptTime = new Date(
-    now.toLocaleString("en-US", {
-      timeZone: "Africa/Cairo"
-    })
+  const get = type => parts.find(p => p.type === type).value;
+
+  const weekday = get("weekday");
+  const hour = Number(get("hour"));
+
+  return (
+    (weekday === "Sun" || weekday === "Tue") &&
+    hour >= 13
   );
-
-  return egyptTime.getHours() >= 13;
 }
 function getDateInfo(dateString) {
   const [year, month, day] = dateString.split("-").map(Number);
