@@ -367,7 +367,7 @@ const SERVICE_EMAIL = process.env.CLIENT_EMAIL;
 const PRIVATE_KEY = process.env.RESERVATION_API_KEY;
 
 const DAILY_TOTAL_LIMIT = 20;
-const NEW_REQUEST_LIMIT = 5;
+const NEW_REQUEST_LIMIT = 10;
 function normalize(value = "") {
   const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
   const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
