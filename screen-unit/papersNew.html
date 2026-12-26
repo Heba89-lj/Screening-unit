@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إقرار — نيابة الشئون الاقتصادية بالإسكندرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="steps no-print">
+      <button class="step-btn active" data-view="docs">1. الأوراق المطلوبة</button>
+      <button class="step-btn" data-view="booking">2. تحديد موعد لتقديم أوراق طلب الفحص</button>
+      <button class="step-btn" data-view="ekrar">3. الإقرار</button>
+    </div>
+
+    <section class="panel" id="view-docs">
+      <span class="badge"><i class="fa-solid fa-file-lines"></i> الأوراق المطلوبة</span>
+      <div class="docs-header">
+        <h2>الأوراق المطلوبة لتقديم طلب الفحص المتنوع</h2>
+        <p class="sub">يرجى تجهيز المستندات التالية كاملة قبل تحديد موعد لتقديم أوراق طلب الفحص.</p>
+      </div>
+      <ul class="docs-list">
+        <li><i class="fa-solid fa-file-signature" style="color:var(--navy)"></i><span>طلب بشأن الفحص المتنوع مؤشر عليه من السيد رئيس النيابة</span></li>
+        <li><i class="fa-solid fa-certificate" style="color:var(--navy)"></i><span>شهادة من واقع الجدول ثابت بها الموافقة على الحكم</span></li>
+        <li><i class="fa-solid fa-id-card" style="color:var(--navy)"></i><span>خمس صور بطاقة شخصية</span></li>
+      </ul>
+      <div class="docs-note">
+        <i class="fa-solid fa-circle-info" style="color:var(--navy)"></i>
+        <span>برجاء الضغط على تحميل نموذج الإقرار عقب تجهيز الأوراق السابقة والتوجه للنيابة في الميعاد المبين على نموذج الإقرار.</span>
+      </div>
+      <button id="goNewBookingBtn" type="button">
+        <span class="btn-main">
+          <span class="btn-icon-badge"><i class="fa-solid fa-file-arrow-down"></i></span>
+          <span>تحميل نموذج الإقرار</span>
+        </span>
+        <i class="fa-solid fa-arrow-left btn-arrow"></i>
+      </button>
+    </section>
+
+    <section class="panel hidden" id="view-booking">
+      <span class="badge"><i class="fa-solid fa-file-circle-plus"></i> طلب جديد</span>
+      <h2>تحديد موعد لتقديم أوراق طلب الفحص</h2>
+      <p class="sub">أدخل الرقم القومي للمتهم (14 رقماً) ورقم الهاتف فقط، ثم اضغط حفظ لتحديد الموعد والانتقال التلقائي إلى الإقرار.</p>
+      <form id="bookingForm" novalidate>
+        <div class="field-box">
+          <label for="nidInput">الرقم القومي للمتهم (14 رقماً)</label>
+          <input id="nidInput" class="box-input" type="text" inputmode="numeric" maxlength="14" placeholder="مثال: 29501010203045" required />
+        </div>
+        <div class="field-box">
+          <label for="phoneInput">رقم الهاتف</label>
+          <input id="phoneInput" class="box-input" type="tel" inputmode="numeric" maxlength="11" placeholder="مثال: 01012345678" required />
+        </div>
+        <button type="submit">
+          <i class="fa-solid fa-floppy-disk"></i> حفظ والانتقال إلى الإقرار
+        </button>
+        <div class="msg err" id="bookingMsg"></div>
+      </form>
+    </section>
+
+    <section class="panel hidden" id="view-ekrar">
+      <div class="watermark-layer" id="watermarkLayer"></div>
+      <div class="ekrar-inner" id="content">
+        <div class="booking-lock-row">
+          <div class="booking-lock-item">
+            <label for="ekrarBookingNo">رقم الحجز:</label>
+            <input id="ekrarBookingNo" type="text" readonly />
+          </div>
+          <div class="booking-lock-item">
+            <label for="ekrarBookingDate">تاريخ الحجز:</label>
+            <input id="ekrarBookingDate" type="text" readonly />
+          </div>
+        </div>
+
+        <h1>إقــــــــــــــرار</h1>
+        <p><strong>السيد</strong> رئيس نيابة الشئون الاقتصادية بالاسكندرية</p>
+        <p class="center">تحية طيبة وبعد...</p>
+
+        <div class="inline-line">
+          <span class="lbl">مقدمه لسيادتكم /</span>
+          <input type="text" id="petitionerQuad" placeholder="أدخل اسم المحامى او اسم مقدم الطلب بنفسه " />
+        </div>
+
+        <div class="inline-line">
+          <span class="lbl">في القضية رقم /</span>
+          <textarea id="caseNumber" class="case-number" rows="1" placeholder="أدخل رقم القضية الجزئى"></textarea>
+        </div>
+
+        <div class="inline-line">
+          <span class="lbl">موضوع الطلب /</span>
+          <input type="text" id="amountInput" placeholder="مثال: استرداد هاتف، مبلغ، سقوط عقوبة" />
+        </div>
+        <div class="subject-notice-box" id="subjectNoticeBox">
+          <i class="fa-solid fa-circle-info" style="color:var(--navy)"></i>
+          <span>تنويه: في حالة وجود مبلغ مالي يتم ذكره وتحديد العملة.</span>
+        </div>
+
+        <div class="inline-line">
+          <span class="lbl">⮱ الإســم "رباعي" /</span>
+          <input type="text" id="fullNameQuad" placeholder="الاسم الرباعي" />
+        </div>
+        <div class="inline-line">
+          <span class="lbl">⮱ محل الإقامة /</span>
+          <input type="text" id="addressInput" placeholder="المنطقة - القسم - المحافظة" />
+        </div>
+        <div class="field-hint" id="addressHint">يجب كتابة محل الإقامة بصيغة: المنطقة - القسم - المحافظة (3 أجزاء)</div>
+        <div class="inline-line">
+          <span class="lbl">⮱ العمل وعنوانه /</span>
+          <input type="text" id="workInput" placeholder="جهة العمل وعنوان العمل" />
+        </div>
+        <div class="field-hint" id="workHint">يجب كتابة العمل ثم العنوان</div>
+        <div class="inline-line">
+          <span class="lbl">⮱ اسم الوالدة "رباعي" /</span>
+          <input type="text" id="motherQuad" placeholder="اسم الأم الكامل" />
+        </div>
+        <div class="inline-line">
+          <span class="lbl" id="spouseLbl">⮱ اسم الزوجة "رباعي" /</span>
+          <input type="text" id="spouseQuad" placeholder="الاسم الرباعي أو لا يوجد" />
+        </div>
+        <div class="inline-line">
+          <span class="lbl">⮱ اسم الأبناء /</span>
+          <input type="text" id="kids" placeholder="أسم الأبن او الابنة فقط أو لا يوجد" />
+        </div>
+        <div class="inline-line">
+          <span class="lbl">⮱ رقم البطاقة الضريبية /</span>
+          <input type="text" id="taxInput" placeholder="9 أرقام (3-3-3) أو لا يوجد" />
+        </div>
+
+        <p class="signature">✍ المقر بما فيه</p>
+
+        <div class="btns no-print">
+          <button type="button" class="btn-secondary" id="resetFlowBtn">العودة إلى الصفحة الرئيسية</button>
+          <button type="button" class="btn-secondary" id="printBtn"><i class="fa-solid fa-print"></i> طباعة / حفظ PDF</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- <script src="js/sheets-api.js"></script> -->
+  <script src="js/app.js"></script>
+</body>
+</html>
