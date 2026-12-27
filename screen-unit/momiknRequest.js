@@ -1336,11 +1336,11 @@ document.getElementById("f1").addEventListener("submit", async e => {
     applicantData.nationalId
   ).trim();
 
-  if (!/^\d{14}$/.test(nationalId)) {
-    err.textContent =
-      "بيانات الرقم القومي غير موجودة أو غير صحيحة. ارجع لصفحة الاستفسار.";
-    return;
-  }
+  // if (!/^\d{14}$/.test(nationalId)) {
+  //   err.textContent =
+  //     "بيانات الرقم القومي غير موجودة أو غير صحيحة. ارجع لصفحة الاستفسار.";
+  //   return;
+  // }
 
   if (!applicantData.inspectionNumber) {
     err.textContent =
