@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معاينة v65 — حجز موعد</title>
+    <link rel="stylesheet" href="momiknRequest.css">
+</head>
+
+<body>
+    <div class="topbar" aria-hidden="true"></div>
+    <aside class="side-stepper" aria-label="مؤشر الخطوات">
+        <div class="side-step active waiting" id="sideStep1"> <button class="side-circle" id="tab1" type="button"
+                onclick="showTab('s1')" aria-label="الخطوة ١">١</button>
+            <div class="side-toast"> <span class="side-status-icon" id="icon1">⏳</span> <span id="label1">حجز ميعاد
+                    تقديم • جاري الانتظار</span> </div>
+        </div>
+        <div class="side-connector active-flow" id="stepConnector" aria-hidden="true"></div>
+        <div class="side-step locked" id="sideStep2"> <button class="side-circle" id="tab2" type="button" disabled
+                aria-disabled="true" onclick="showTab('s2')" aria-label="الخطوة ٢">٢</button>
+            <div class="side-toast"> <span class="side-status-icon" id="icon2">•</span> <span id="label2">طلب استرداد
+                    مبلغ مالي</span> </div>
+        </div>
+    </aside>
+    <section id="s1" class="screen active">
+        <div class="container">
+            <div class="header-bar">
+                <h2>نموذج حجز ميعاد تقديم</h2>
+            </div>
+            <form id="f1" novalidate>
+                <div class="section-box">
+                    <p class="section-title">بيانات مقدم الطلب والحجز</p>
+                    <div class="grid-2">
+                        <div> <label for="nid">الرقم القومي</label> <input id="nid" readonly
+                                tabindex="-1"> </div>
+                        <div> <label for="colO">رقم الفحص</label> <input id="colO" readonly
+                                tabindex="-1"> </div>
+                        <div> <label for="reqType">نوع الطلب</label> <input id="reqType" value="طلب سابق" readonly
+                                tabindex="-1"> </div>
+                        <div> <label for="srvType">نوع الخدمة</label> <input id="srvType" value="طلب مميكن" readonly
+                                tabindex="-1"> </div>
+                        <div class="full-width"> <label for="phone">رقم الموبايل</label> <input id="phone"
+                                maxlength="11" inputmode="numeric" placeholder="01xxxxxxxxx"> </div>
+                    </div>
+                </div>
+                <div class="actions"> <button type="submit" class="btn-primary">تأكيد الحجز والانتقال للطلب</button>
+                </div>
+                <div class="err" id="err"></div>
+            </form>
+            <pre class="sheet-log" id="log" dir="ltr" hidden
+                style="display:none;">reservations payload will appear here after submit.</pre>
+        </div>
+    </section>
+    <section id="s2" class="screen">
+        <div class="container">
+            <div class="watermark-layer" id="watermarkLayerPreview" aria-hidden="true"></div> <svg
+                class="print-watermark-svg" id="printWatermarkSvg" xmlns="http://www.w3.org/2000/svg" width="100%"
+                height="100%" aria-hidden="true">
+                <defs>
+                    <pattern id="wmPattern" width="380" height="230" patternUnits="userSpaceOnUse"
+                        patternTransform="rotate(-24)"> <text x="190" y="75" text-anchor="middle" fill="#003366"
+                            font-size="14" font-weight="800" font-family="Cairo, Segoe UI, Tahoma, sans-serif">نيابة
+                            الشئون الاقتصادية وغسل الاموال بالإسكندرية</text> <text id="wmLine2" x="190" y="102"
+                            text-anchor="middle" fill="#003366" font-size="12.5" font-weight="700"
+                            font-family="Cairo, Segoe UI, Tahoma, sans-serif"></text> <text id="wmLine3" x="190" y="127" text-anchor="middle" fill="#003366"
+                            font-size="12.5" font-weight="700" font-family="Cairo, Segoe UI, Tahoma, sans-serif"></text> </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#wmPattern)" />
+            </svg>
+            <div class="header-bar">
+                <h2>طلب استرداد مبلغ مالي</h2>
+            </div>
+            <div class="booking-row">
+                <div>
+                    <p class="lbl">رقم الحجز</p><input id="bNum" readonly>
+                </div>
+                <div>
+                    <p class="lbl">تاريخ الحجز</p><input id="bDate" readonly>
+                </div>
+            </div>
+            <div class="top-request-row">
+                <div class="top-request-box">
+                    <p class="lbl">رقم الفحص</p> <input id="mMix" readonly>
+                </div>
+                <div class="top-request-box">
+                    <p class="lbl">رقم الطلب</p> <input id="reqNum" readonly>
+                    <div class="field-hint">يُملأ بمعرفة موظف الطلبات</div>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="inline-field full-width">
+                    <p class="lbl">القضية</p><input id="mCaseNum" readonly tabindex="-1">
+                </div>
+                <div class="full-width">
+                    <p class="lbl">صفة مقدم الطلب</p> <select id="appType">
+                        <option value="">اختر</option>
+                        <option value="self">بنفسه</option>
+                        <option value="agent">المحامى</option>
+                    </select>
+                </div>
+                <div id="agentTop" class="hidden full-width">
+                    <p class="lbl">اسم المحامي</p><input id="pAgentName">
+                </div>
+            </div>
+            <div id="selfBox" class="hidden" style="margin-top:14px;">
+                <div class="grid-2">
+                    <div>
+                        <p class="lbl">اسم مقدم الطلب</p><textarea rows="3" readonly></textarea>
+                    </div>
+                    <div>
+                        <p class="lbl">الرقم القومي</p><textarea id="mNid" rows="3" readonly></textarea>
+                    </div>
+                    <div class="full-width">
+                        <p class="lbl">رقم الهاتف</p><input id="mPhone" maxlength="11" readonly tabindex="-1">
+                    </div>
+                </div>
+                <div id="selfNoticePreview" class="applicant-notice hide-in-pdf">تنويه: في حالة وجود مبلغ مصري يتم إحضار
+                    خطاب من البنك مبين به رقم الحساب المحلي وليس IBAN مع إرفاق صورة من الرقم القومي والتوجه به للنيابة
+                    في ميعاد الحجز المبين دون غيره لاستكمال الطلب وسداد الرسوم.</div>
+            </div>
+            <div id="agentBox" class="hidden" style="margin-top:14px;">
+                <div class="grid-2">
+                    <div>
+                        <p class="lbl">رقم القيد</p><input id="pRegNum" maxlength="7">
+                    </div>
+                    <div>
+                        <p class="lbl">نوع القيد</p> <select id="pRegType">
+                            <option value="">اختر</option>
+                            <option>إبتدائي</option>
+                            <option>استئناف</option>
+                            <option>نقض</option>
+                            <option>عام</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p class="lbl">الرقم القومي للمحامي</p><input id="pAgentId" maxlength="14">
+                    </div>
+                    <div>
+                        <p class="lbl">جهة إصدار التوكيل</p><input id="pAgency">
+                    </div>
+                    <div>
+                        <p class="lbl">رقم التوكيل</p><input id="pPowerNum" maxlength="5">
+                    </div>
+                    <div>
+                        <p class="lbl">حرف التوكيل</p><input id="pPowerLetter" maxlength="2">
+                    </div>
+                    <div>
+                        <p class="lbl">سنة التوكيل</p><input id="pPowerYear" maxlength="4">
+                    </div>
+                    <div>
+                        <p class="lbl">اسم الموكل</p><textarea rows="3" readonly
+                            tabindex="-1"></textarea>
+                    </div>
+                    <div>
+                        <p class="lbl">الرقم القومى للموكل</p><textarea id="agentClientNid" rows="3"
+                            readonly></textarea>
+                    </div>
+                    <div class="full-width">
+                        <p class="lbl">رقم الهاتف للوكيل</p><input id="agentPhone" maxlength="11" readonly
+                            tabindex="-1">
+                    </div>
+                </div>
+                <div id="agentNoticePreview" class="applicant-notice hide-in-pdf">تنويه: في حالة وجود مبلغ مصري يتم
+                    إحضار خطاب من البنك مبين به رقم الحساب المحلي وليس IBAN مع إرفاق صورة من التوكيل والتوجه به للنيابة
+                    في ميعاد الحجز المبين دون غيره لاستكمال الطلب وسداد الرسوم.</div>
+            </div>
+            <div class="actions" style="margin-top:18px;"> <button class="btn-primary" id="downloadPdfBtn" type="button"
+                    onclick="downloadPreviewPdf()">حفظ PDF</button> </div>
+            <div class="hq-footer">المقر بما فيه</div>
+        </div>
+    </section>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="momiknRequest.js"></script>
+</body>
+
+</html>
