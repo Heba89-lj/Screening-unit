@@ -1338,13 +1338,13 @@ document.getElementById("f1").addEventListener("submit", async e => {
 
   if (!/^\d{14}$/.test(nationalId)) {
     err.textContent =
-      "بيانات الرقم القومي غير موجودة أو غير صحيحة. ارجعي لصفحة الاستفسار.";
+      "بيانات الرقم القومي غير موجودة أو غير صحيحة. ارجع لصفحة الاستفسار.";
     return;
   }
 
   if (!applicantData.inspectionNumber) {
     err.textContent =
-      "رقم الفحص غير موجود. ارجعي لصفحة الاستفسار.";
+      "رقم الفحص غير موجود. ارجع لصفحة الاستفسار.";
     return;
   }
 
