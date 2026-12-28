@@ -293,7 +293,7 @@ input[type="text"]:focus {
   margin-top: 2px;
 }
 
-.receipt-body {
+/* .receipt-body {
   padding: 18px;
   background: repeating-linear-gradient(
     -45deg,
@@ -302,7 +302,12 @@ input[type="text"]:focus {
     transparent 12px,
     transparent 24px
   );
-}
+} */
+.receipt-body { position: relative; overflow: hidden; padding: 18px; background: #fff; }
+.receipt-watermark-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0.085; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 14px; padding: 18px 10px; align-content: center; user-select: none; }
+.receipt-watermark-item { transform: rotate(-24deg); text-align: center; color: #0b3b60; font-weight: 800; font-size: 12px; line-height: 1.55; white-space: pre-line; }
+.receipt-inner { position: relative; z-index: 1; }
+.print-watermark-svg { display: none; }
 
 .queue-hero {
   background: var(--gold-soft);
@@ -450,5 +455,8 @@ input[type="text"]:focus {
   .receipt-banner, .queue-hero, .validity, .receipt-footer, .court-logo-svg, .row-icon {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+   .receipt-watermark-layer { display: none !important; }
+.print-watermark-svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.14; pointer-events: none; }
+
   }
 }
