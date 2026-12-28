@@ -54,7 +54,7 @@
           <label for="nav-choice" class="link-btn" onclick="resetFormState(); goToStep('choice');">تغيير</label>
         </div>
 
-        <div id="bookingForm">
+        <!-- <div id="bookingForm">
           <div class="field">
             <label class="field-label" for="nationalId">الرقم القومي (14 رقماً)</label>
             <input
@@ -67,7 +67,17 @@
               oninput="handleIdInput(this)"
               onkeydown="if(event.key==='Enter'){event.preventDefault();submitBooking();}"
             />
-          </div>
+          </div> -->
+        <div id="bookingForm">
+  <div class="field">
+    <label class="field-label" for="nationalId">الرقم القومي (14 رقماً) أو جواز السفر</label>
+    <input id="nationalId" name="nationalId" type="text"
+      inputmode="text" maxlength="14"
+      placeholder="الرقم القومي أو جواز السفر مثل A123456"
+      oninput="handleIdInput(this)"
+      onkeydown="if(event.key==='Enter'){event.preventDefault();submitBooking();}" />
+  </div>
+</div>
           <div class="field">
             <label class="field-label" for="phoneNumber">رقم التليفون (11 رقماً)</label>
             <input
