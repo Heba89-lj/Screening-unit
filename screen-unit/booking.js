@@ -270,7 +270,7 @@ function handleIdInput(el) {
   value = value.replace(/[^A-Z0-9]/g, "");
 
   if (/^[A-Z]/.test(value)) {
-    el.value = value.slice(0, 8);
+    el.value = value.slice(0, 7);
   } else {
     el.value = value.replace(/\D/g, "").slice(0, 14);
   }
