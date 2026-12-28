@@ -331,7 +331,17 @@ function renderReceipt(data, selectedService) {
   document.getElementById("rDate").textContent =
     (data.dayName ? data.dayName + " - " : "") + data.date;
   document.getElementById("rType").textContent = data.requestType;
+  // document.getElementById("rNationalId").textContent = data.nationalId;
   document.getElementById("rNationalId").textContent = data.nationalId;
+
+var nationalIdLabel = document.getElementById("rNationalId")
+  .previousElementSibling;
+
+if (nationalIdLabel) {
+  nationalIdLabel.textContent = /^[A-Z]\d{6}$/.test(
+    String(data.nationalId).toUpperCase().trim()
+  ) ? "رقم جواز السفر" : "الرقم القومي";
+}
   document.getElementById("rPhone").textContent = data.phoneNumber || "";
 
   var inspectionRow = document.getElementById("inspectionRow");
