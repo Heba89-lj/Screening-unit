@@ -648,16 +648,25 @@ export default async function handler(req, res) {
     //     message: "الرقم القومي يجب أن يتكون من 14 رقمًا"
     //   });
     // }
-if (
+// if (
+//   req.body.source !== "momiknRequest" &&
+//   !/^\d{14}$/.test(id)
+// ) {
+//   return res.status(400).json({
+//     ok: false,
+//     message: "الرقم القومي يجب أن يتكون من 14 رقمًا"
+//   });
+// }
+    if (
   req.body.source !== "momiknRequest" &&
-  !/^\d{14}$/.test(id)
+  !/^\d{14}$/.test(id) &&
+  !/^[A-Z]\d{6}$/.test(id)
 ) {
   return res.status(400).json({
     ok: false,
-    message: "الرقم القومي يجب أن يتكون من 14 رقمًا"
+    message: "برجاء إدخال رقم قومي من 14 رقماً أو جواز سفر مكوناً من حرف إنجليزي و6 أرقام."
   });
 }
-    
     if (!/^01[0125]\d{8}$/.test(phone)) {
       return res.status(400).json({
         ok: false,
