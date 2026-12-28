@@ -392,7 +392,7 @@ if (!isNationalId && !isPassport) {
   showError("برجاء إدخال رقم قومي من 14 رقماً أو جواز سفر مكوناً من حرف إنجليزي و7 أرقام.");
   return;
 }
-  }
+  
 
   var phoneInput = document.getElementById("phoneNumber");
   var phoneNumber = normalizeDigits(
