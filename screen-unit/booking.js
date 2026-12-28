@@ -386,10 +386,10 @@ var nationalId = normalizeDigits(input.value).toUpperCase().trim();
   //   showError("برجاء إدخال رقم قومي صحيح مكون من 14 رقماً.");
   //   return;
    var isNationalId = /^\d{14}$/.test(nationalId);
-var isPassport = /^[A-Z]\d{7}$/.test(nationalId);
+var isPassport = /^[A-Z]\d{6}$/.test(nationalId);
 
 if (!isNationalId && !isPassport) {
-  showError("برجاء إدخال رقم قومي من 14 رقماً أو جواز سفر مكوناً من حرف إنجليزي و7 أرقام.");
+  showError("برجاء إدخال رقم قومي من 14 رقماً أو جواز سفر مكوناً من حرف إنجليزي و6 أرقام.");
   return;
 }
   
