@@ -642,13 +642,22 @@ export default async function handler(req, res) {
     const id = normalize(nationalId);
     const phone = normalize(phoneNumber);
 
-    if (!/^\d{14}$/.test(id)) {
-      return res.status(400).json({
-        ok: false,
-        message: "الرقم القومي يجب أن يتكون من 14 رقمًا"
-      });
-    }
-
+    // if (!/^\d{14}$/.test(id)) {
+    //   return res.status(400).json({
+    //     ok: false,
+    //     message: "الرقم القومي يجب أن يتكون من 14 رقمًا"
+    //   });
+    // }
+if (
+  req.body.source !== "momiknRequest" &&
+  !/^\d{14}$/.test(id)
+) {
+  return res.status(400).json({
+    ok: false,
+    message: "الرقم القومي يجب أن يتكون من 14 رقمًا"
+  });
+}
+    
     if (!/^01[0125]\d{8}$/.test(phone)) {
       return res.status(400).json({
         ok: false,
