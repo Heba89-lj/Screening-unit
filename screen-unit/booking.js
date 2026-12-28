@@ -262,8 +262,18 @@ function normalizeDigits(str) {
   }).trim();
 }
 
+// function handleIdInput(el) {
+//   el.value = normalizeDigits(el.value).replace(/\D/g, "").slice(0, 14);
+// }
 function handleIdInput(el) {
-  el.value = normalizeDigits(el.value).replace(/\D/g, "").slice(0, 14);
+  var value = normalizeDigits(el.value).toUpperCase();
+  value = value.replace(/[^A-Z0-9]/g, "");
+
+  if (/^[A-Z]/.test(value)) {
+    el.value = value.slice(0, 8);
+  } else {
+    el.value = value.replace(/\D/g, "").slice(0, 14);
+  }
 }
 
 function handlePhoneInput(el) {
@@ -369,11 +379,19 @@ function submitBooking() {
   }
 
   var input = document.getElementById("nationalId");
-  var nationalId = normalizeDigits(input.value).replace(/\D/g, "");
+  // var nationalId = normalizeDigits(input.value).replace(/\D/g, "");
+var nationalId = normalizeDigits(input.value).toUpperCase().trim();
 
-  if (!/^\d{14}$/.test(nationalId)) {
-    showError("برجاء إدخال رقم قومي صحيح مكون من 14 رقماً.");
-    return;
+  // if (!/^\d{14}$/.test(nationalId)) {
+  //   showError("برجاء إدخال رقم قومي صحيح مكون من 14 رقماً.");
+  //   return;
+   var isNationalId = /^\d{14}$/.test(nationalId);
+var isPassport = /^[A-Z]\d{7}$/.test(nationalId);
+
+if (!isNationalId && !isPassport) {
+  showError("برجاء إدخال رقم قومي من 14 رقماً أو جواز سفر مكوناً من حرف إنجليزي و7 أرقام.");
+  return;
+}
   }
 
   var phoneInput = document.getElementById("phoneNumber");
