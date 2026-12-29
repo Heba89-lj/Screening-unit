@@ -368,6 +368,8 @@ const PRIVATE_KEY = process.env.RESERVATION_API_KEY;
 
 const DAILY_TOTAL_LIMIT = 20;
 const NEW_REQUEST_LIMIT = 10;
+const BOOKING_ENABLED = false;
+
 function normalize(value = "") {
   const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
   const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
@@ -617,7 +619,12 @@ export default async function handler(req, res) {
       message: "Method Not Allowed"
     });
   }
-
+ if (!BOOKING_ENABLED) {
+    return res.status(503).json({
+      ok: false,
+      message: "نعتذر، الحجز متوقف مؤقتًا. برجاء المحاولة لاحقًا."
+    });
+  }
   try {
     if (
       !OLD_SHEET_ID ||
