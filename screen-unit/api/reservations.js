@@ -366,8 +366,10 @@ const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY;
 const SERVICE_EMAIL = process.env.CLIENT_EMAIL;
 const PRIVATE_KEY = process.env.RESERVATION_API_KEY;
 
-const DAILY_TOTAL_LIMIT = 20;
+const DAILY_TOTAL_LIMIT = 30;
 const NEW_REQUEST_LIMIT = 10;
+const OTHER_SERVICES_LIMIT = 10;
+const AUTOMATED_LIMIT = 10;
 const BOOKING_ENABLED = false;
 
 function normalize(value = "") {
@@ -557,7 +559,7 @@ async function saveBooking(token, booking) {
 }
 
 
-function chooseBookingDate(rows, requestType) {
+function chooseBookingDate(rows, requestType, serviceType) {
   // const today = getEgyptToday();
   let today = getEgyptToday();
 
@@ -591,25 +593,54 @@ function chooseBookingDate(rows, requestType) {
       continue;
     }
 
-    // عدد الطلبات الجديدة في اليوم
-    const newRequests = sameDay.filter(row =>
-      String(row[6] || "").trim() === "طلب جديد"
-    ).length;
+  //   // عدد الطلبات الجديدة في اليوم
+  //   const newRequests = sameDay.filter(row =>
+  //     String(row[6] || "").trim() === "طلب جديد"
+  //   ).length;
 
-    // منع تجاوز 5 طلبات جديدة
-    if (
-      requestType === "طلب جديد" &&
-      newRequests >= NEW_REQUEST_LIMIT
-    ) {
-      continue;
-    }
+  //   // منع تجاوز 5 طلبات جديدة
+  //   if (
+  //     requestType === "طلب جديد" &&
+  //     newRequests >= NEW_REQUEST_LIMIT
+  //   ) {
+  //     continue;
+  //   }
 
-    return {
-      ...info,
-      queueNumber: sameDay.length + 1
-    };
+  //   return {
+  //     ...info,
+  //     queueNumber: sameDay.length + 1
+  //   };
+  // }
+const newRequests = sameDay.filter(row =>
+  String(row[6] || "").trim() === "طلب جديد"
+).length;
+
+// عدد الطلبات المميكنة
+const automatedRequests = sameDay.filter(row =>
+  String(row[7] || "").trim() === "طلب مميكن"
+).length;
+
+// عدد باقي الخدمات
+const otherServices = sameDay.filter(row =>
+  ["إرفاق", "استفسار", "أخرى"].includes(
+    String(row[7] || "").trim()
+  )
+).length;
+if (
+  (requestType === "طلب جديد" &&
+    newRequests >= NEW_REQUEST_LIMIT) ||
+
+  (requestType === "طلب سابق" &&
+    ["إرفاق", "استفسار", "أخرى"].includes(serviceType) &&
+    otherServices >= OTHER_SERVICES_LIMIT)
+) {
+  continue;
+}
+return {
+  ...info,
+  queueNumber: sameDay.length + 1
+};
   }
-
   throw new Error("لا توجد مواعيد حجز متاحة حاليًا");
 }
 export default async function handler(req, res) {
@@ -728,7 +759,7 @@ export default async function handler(req, res) {
 
       console.log("BOOKING ROWS:", JSON.stringify(rows));
 
-      const slot = chooseBookingDate(rows, requestType);
+      const slot = chooseBookingDate(rows, requestType, serviceType);
 
       const booking = {
         queueNumber: slot.queueNumber,
