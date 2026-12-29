@@ -444,7 +444,7 @@ input[type="text"]:focus {
   border: 2px solid var(--navy);
 }
 
-@media print {
+/* @media print {
   body { background: #fff; }
   .container { margin: 0; max-width: 100%; padding: 0; }
   .header, .actions-row, .alert { display: none !important; }
@@ -458,5 +458,54 @@ input[type="text"]:focus {
    .receipt-watermark-layer { display: none !important; }
 .print-watermark-svg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.14; pointer-events: none; }
 
+  }
+} */
+@media print {
+  body { background: #fff; }
+
+  .container {
+    margin: 0;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .header, .actions-row, .alert {
+    display: none !important;
+  }
+
+  .card {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .step {
+    display: none !important;
+  }
+
+  #stepReceipt {
+    display: block !important;
+  }
+
+  .receipt {
+    border: 2px solid #000;
+    box-shadow: none;
+  }
+
+  .receipt-banner, .queue-hero, .validity, .receipt-footer, .court-logo-svg, .row-icon {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .receipt-watermark-layer {
+    display: grid !important;
+    opacity: 0.12;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .receipt-inner {
+    position: relative;
+    z-index: 1;
   }
 }
