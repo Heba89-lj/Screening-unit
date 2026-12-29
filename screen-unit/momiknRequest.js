@@ -1018,8 +1018,9 @@ const applicantData = {
 
 // تعبئة بيانات الخطوة الأولى فور فتح الصفحة
 if (nid) {
-  nid.value = toArabicDigits(applicantData.nationalId);
-}
+ nid.value = /^[A-Za-z]/.test(String(applicantData.nationalId))
+  ? String(applicantData.nationalId).toUpperCase()
+  : toArabicDigits(applicantData.nationalId);}
 
 if (colO) {
   colO.value = toArabicDigits(applicantData.inspectionNumber);
