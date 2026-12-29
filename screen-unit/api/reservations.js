@@ -328,11 +328,11 @@ export default async function handler(req, res) {
     if (
   req.body.source !== "momiknRequest" &&
   !/^\d{14}$/.test(id) &&
-  !/^[A-Z]\d{6}$/.test(id)
+  !(/^[A-Z0-9]+$/.test(id) && /[A-Z]/.test(id))
 ) {
   return res.status(400).json({
     ok: false,
-    message: "برجاء إدخال رقم قومي من 14 رقماً أو جواز سفر مكوناً من حرف إنجليزي و6 أرقام."
+    message: "برجاء إدخال رقم قومي صحيح أو رقم جواز سفر صحيح."
   });
 }
     if (!/^01[0125]\d{8}$/.test(phone)) {
