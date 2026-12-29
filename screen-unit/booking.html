@@ -39,7 +39,7 @@
       <div id="stepChoice" class="step">
         <p class="choice-title">اختر نوع الطلب</p>
         <div class="choice-grid">
-          <label for="nav-new" class="choice-btn" onclick="resetFormState(); goToStep('new');">طلب جديد</label>
+          <!-- <label for="nav-new" class="choice-btn" onclick="resetFormState(); goToStep('new');">طلب جديد</label> -->
           <label for="nav-reg" class="choice-btn" onclick="resetFormState(); goToStep('reg');">طلب سابق (مسجل)</label>
         </div>
       </div>
@@ -48,7 +48,7 @@
         <div class="selected-badge">
           <span>
             نوع الطلب:
-            <strong class="type-label-new">طلب جديد</strong>
+            <!-- <strong class="type-label-new">طلب جديد</strong> -->
             <strong class="type-label-reg">طلب سابق (مسجل)</strong>
           </span>
           <label for="nav-choice" class="link-btn" onclick="resetFormState(); goToStep('choice');">تغيير</label>
@@ -97,10 +97,10 @@
             <label class="field-label" for="serviceType">نوع الخدمة</label>
             <select id="serviceType" name="serviceType">
               <option value="">اختر نوع الخدمة</option>
-              <option value="طلب مميكن">طلب مميكن</option>
+              <!-- <option value="طلب مميكن">طلب مميكن</option> -->
               <option value="إرفاق">إرفاق</option>
               <option value="استفسار">استفسار</option>
-              <option value="أخرى">أخرى</option>
+              <!-- <option value="أخرى">أخرى</option> -->
             </select>
           </div>
           <button id="submitBtn" class="primary-btn" type="button" onclick="submitBooking()">تأكيد الحجز وإصدار الإيصال</button>
