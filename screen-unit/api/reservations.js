@@ -231,29 +231,11 @@ function chooseBookingDate(rows, requestType, serviceType) {
 
   return bookingDate === date;
 });
-    // إجمالي الحجوزات في اليوم
     if (sameDay.length >= DAILY_TOTAL_LIMIT) {
       continue;
     }
 
-  //   // عدد الطلبات الجديدة في اليوم
-  //   const newRequests = sameDay.filter(row =>
-  //     String(row[6] || "").trim() === "طلب جديد"
-  //   ).length;
-
-  //   // منع تجاوز 5 طلبات جديدة
-  //   if (
-  //     requestType === "طلب جديد" &&
-  //     newRequests >= NEW_REQUEST_LIMIT
-  //   ) {
-  //     continue;
-  //   }
-
-  //   return {
-  //     ...info,
-  //     queueNumber: sameDay.length + 1
-  //   };
-  // }
+  
 const newRequests = sameDay.filter(row =>
   String(row[6] || "").trim() === "طلب جديد"
 ).length;
@@ -275,7 +257,12 @@ if (
 
   (requestType === "طلب سابق" &&
     ["إرفاق", "استفسار", "أخرى"].includes(serviceType) &&
-    otherServices >= OTHER_SERVICES_LIMIT)
+    otherServices >= OTHER_SERVICES_LIMIT) ||
+
+  (requestType === "طلب سابق" &&
+    serviceType === "طلب مميكن" &&
+    automatedRequests + newRequests >=
+      AUTOMATED_LIMIT + NEW_REQUEST_LIMIT)
 ) {
   continue;
 }
