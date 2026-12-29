@@ -330,6 +330,15 @@ function renderReceipt(data, selectedService) {
   document.getElementById("rQueue").textContent = data.queueNumber;
   document.getElementById("rDate").textContent =
     (data.dayName ? data.dayName + " - " : "") + data.date;
+  var watermarkText =
+  "نيابة الشئون الاقتصادية وغسل الأموال بالإسكندرية\n" +
+  "رقم الدور: " + data.queueNumber + "\n" +
+  "التاريخ: " + data.date;
+
+["watermarkText", "watermarkText2", "watermarkText3", "watermarkText4"]
+  .forEach(function (id) {
+    document.getElementById(id).textContent = watermarkText;
+  });
   document.getElementById("rType").textContent = data.requestType;
   // document.getElementById("rNationalId").textContent = data.nationalId;
   document.getElementById("rNationalId").textContent = data.nationalId;
