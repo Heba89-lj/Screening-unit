@@ -381,15 +381,39 @@ export default async function handler(req, res) {
 
   
     const token = await getGoogleAccessToken();
-
-   
-
-    
       const rows = await readBookingSheet(token);
+    // تحديد يوم الحجز أولاً
+const slot = chooseBookingDate(rows, requestType, serviceType);
 
+// منع تكرار نفس الرقم في نفس يوم الموعد
+const alreadyBooked = rows.some(row => {
+  const savedId = String(row[1] || "").trim().toUpperCase();
+  const savedDate = String(row[3] || "").trim();
+
+  let bookingDate = savedDate;
+
+  if (!isNaN(Number(savedDate)) && savedDate !== "") {
+    const d = new Date(
+      Date.UTC(1899, 11, 30) +
+      Number(savedDate) * 86400000
+    );
+
+    bookingDate = d.toISOString().slice(0, 10);
+  }
+
+  return savedId === id && bookingDate === slot.date;
+});
+
+if (alreadyBooked) {
+  return res.status(409).json({
+    ok: false,
+    message: "هذا الرقم سبق له الحجز في هذا اليوم، لا يمكن حجز أكثر من موعد في اليوم نفسه."
+  });
+}
       console.log("BOOKING ROWS:", JSON.stringify(rows));
 
-      const slot = chooseBookingDate(rows, requestType, serviceType);
+
+      // const slot = chooseBookingDate(rows, requestType, serviceType);
 
       const booking = {
         queueNumber: slot.queueNumber,
