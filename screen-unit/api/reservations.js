@@ -13,7 +13,7 @@ const DAILY_TOTAL_LIMIT = 30;
 const NEW_REQUEST_LIMIT = 10;
 const OTHER_SERVICES_LIMIT = 10;
 const AUTOMATED_LIMIT = 10;
-const BOOKING_ENABLED = false;
+const BOOKING_ENABLED = true;
 
 function normalize(value = "") {
   const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
