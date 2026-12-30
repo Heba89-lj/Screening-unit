@@ -265,12 +265,23 @@ function normalizeDigits(str) {
 // function handleIdInput(el) {
 //   el.value = normalizeDigits(el.value).replace(/\D/g, "").slice(0, 14);
 // }
+// function handleIdInput(el) {
+//   var value = normalizeDigits(el.value).toUpperCase();
+//   value = value.replace(/[^A-Z0-9]/g, "");
+
+//   if (/^[A-Z]/.test(value)) {
+//     el.value = value;
+//   } else {
+//     el.value = value.replace(/\D/g, "").slice(0, 14);
+//   }
+// }
 function handleIdInput(el) {
   var value = normalizeDigits(el.value).toUpperCase();
-  value = value.replace(/[^A-Z0-9]/g, "");
 
-  if (/^[A-Z]/.test(value)) {
-    el.value = value;
+  value = value.replace(/[^A-Z0-9\u0600-\u06FF]/g, "");
+
+  if (/^[A-Z\u0600-\u06FF]/.test(value)) {
+    el.value = value.slice(0, 30);
   } else {
     el.value = value.replace(/\D/g, "").slice(0, 14);
   }
