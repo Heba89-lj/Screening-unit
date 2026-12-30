@@ -161,9 +161,15 @@ async function findInspectionNumber(nationalId) {
 
   const rows = data.values?.slice(1) || [];
 
-  const match = rows.find(row =>
-    normalize(row[2] || "") === normalize(nationalId)
-  );
+  const searchId = normalize(nationalId);
+
+  const match = rows.find(row => {
+    const cell = normalize(row[2] || "");
+
+    const ids = cell.match(/\d{14}/g) || [];
+
+    return ids.includes(searchId);
+  });
 
   return match ? String(match[14] || "").trim() : "";
 }
