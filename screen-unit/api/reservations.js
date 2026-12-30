@@ -148,6 +148,31 @@ async function readBookingSheet(token) {
   return data.values?.slice(1) || [];
 }
 
+// async function findInspectionNumber(nationalId) {
+//   const url =
+//     `https://sheets.googleapis.com/v4/spreadsheets/${OLD_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:O")}?key=${GOOGLE_API_KEY}`;
+
+//   const response = await fetch(url);
+//   const data = await response.json();
+
+//   if (!response.ok || data.error) {
+//     throw new Error("تعذر الوصول إلى شيت البيانات القديمة");
+//   }
+
+//   const rows = data.values?.slice(1) || [];
+
+//   const searchId = normalize(nationalId);
+
+//   const match = rows.find(row => {
+//     const cell = normalize(row[2] || "");
+
+//     const ids = cell.match(/\d{14}/g) || [];
+
+//     return ids.includes(searchId);
+//   });
+
+//   return match ? String(match[14] || "").trim() : "";
+// }
 async function findInspectionNumber(nationalId) {
   const url =
     `https://sheets.googleapis.com/v4/spreadsheets/${OLD_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:O")}?key=${GOOGLE_API_KEY}`;
@@ -160,15 +185,19 @@ async function findInspectionNumber(nationalId) {
   }
 
   const rows = data.values?.slice(1) || [];
-
-  const searchId = normalize(nationalId);
+  const searchId = normalize(nationalId).toUpperCase();
 
   const match = rows.find(row => {
-    const cell = normalize(row[2] || "");
+    const cell = normalize(row[2] || "")
+      .replace(/جوازسفر/g, "")
+      .toUpperCase();
 
-    const ids = cell.match(/\d{14}/g) || [];
+    if (/^\d{14}$/.test(searchId)) {
+      const ids = cell.match(/\d{14}/g) || [];
+      return ids.includes(searchId);
+    }
 
-    return ids.includes(searchId);
+    return cell.includes(searchId);
   });
 
   return match ? String(match[14] || "").trim() : "";
@@ -330,16 +359,27 @@ export default async function handler(req, res) {
 //     message: "الرقم القومي يجب أن يتكون من 14 رقمًا"
 //   });
 // }
+//     if (
+//   req.body.source !== "momiknRequest" &&
+//   !/^\d{14}$/.test(id) &&
+//   !(/^[A-Z0-9]+$/.test(id) && /[A-Z]/.test(id))
+// ) {
+//   return res.status(400).json({
+//     ok: false,
+//     message: "برجاء إدخال رقم قومي صحيح أو رقم جواز سفر صحيح."
+//   });
+// }
     if (
   req.body.source !== "momiknRequest" &&
   !/^\d{14}$/.test(id) &&
-  !(/^[A-Z0-9]+$/.test(id) && /[A-Z]/.test(id))
+  !(/^[A-Z0-9\u0600-\u06FF]+$/.test(id) && /[A-Z\u0600-\u06FF]/.test(id))
 ) {
   return res.status(400).json({
     ok: false,
     message: "برجاء إدخال رقم قومي صحيح أو رقم جواز سفر صحيح."
   });
 }
+
     if (!/^01[0125]\d{8}$/.test(phone)) {
       return res.status(400).json({
         ok: false,
