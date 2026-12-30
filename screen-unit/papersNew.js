@@ -813,10 +813,13 @@ document.getElementById("bookingForm").addEventListener("submit", async (e) => {
 
   const submitBtn = e.target.querySelector('button[type="submit"]');
 
-  if (!/^\d{14}$/.test(nid)) {
-    showMsg("الرقم القومي للمتهم يجب أن يتكون من 14 رقماً.");
-    return;
-  }
+ const isNationalId = /^\d{14}$/.test(nid);
+const isPassport = /^[A-Z0-9]+$/i.test(nid) && /[A-Z]/i.test(nid);
+
+if (!isNationalId && !isPassport) {
+  showMsg("برجاء إدخال رقم قومي صحيح أو رقم جواز سفر صحيح.");
+  return;
+}
 
   if (!/^01[0125]\d{8}$/.test(phone)) {
     showMsg("أدخل رقم هاتف مصري صحيحاً مكوناً من 11 رقماً.");
