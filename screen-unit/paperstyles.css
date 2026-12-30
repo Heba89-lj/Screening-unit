@@ -416,8 +416,16 @@
       @page { size: A4 portrait; margin: 8mm; }
       body { background: #fff; padding: 0; }
       .steps, .no-print, .panel > .badge, .panel > h2, .panel > .sub, .field-hint, .subject-notice-box { display: none !important; }
-      .panel { box-shadow: none; padding: 10px; border-radius: 0; background: #fff; }
-      .inline-line { flex-wrap: nowrap !important; font-size: 14.5px; }
-      .inline-line > span.lbl { max-width: 45%; white-space: nowrap; }
+          .panel {
+  box-shadow: none;
+  padding: 18px;
+  border-radius: 0;
+  background: #fff;
+}
+ .inline-line {
+    flex-wrap: nowrap !important;
+    font-size: 18px !important;
+    line-height: 1.8;
+  }      .inline-line > span.lbl { max-width: 45%; white-space: nowrap; }
       .inline-line > input, .inline-line > textarea { border-bottom: 1px solid #000 !important; }
     }
