@@ -148,7 +148,6 @@ async function readBookingSheet(token) {
   return data.values?.slice(1) || [];
 }
 
-
 async function findInspectionNumber(nationalId) {
   const url =
     `https://sheets.googleapis.com/v4/spreadsheets/${OLD_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:O")}?key=${GOOGLE_API_KEY}`;
@@ -162,15 +161,9 @@ async function findInspectionNumber(nationalId) {
 
   const rows = data.values?.slice(1) || [];
 
-  const searchId = normalize(nationalId);
-
-  const match = rows.find(row => {
-    const cell = normalize(row[2] || "");
-
-    const ids = cell.match(/\d{14}/g) || [];
-
-    return ids.includes(searchId);
-  });
+  const match = rows.find(row =>
+    normalize(row[2] || "") === normalize(nationalId)
+  );
 
   return match ? String(match[14] || "").trim() : "";
 }
