@@ -1621,130 +1621,58 @@ function validatePreviewAgent() {
    14) حفظ PDF والطباعة
 ========================================= */
 
-// async function downloadPreviewPdf() {
-//   if (!validatePreviewAgent()) return;
+async function downloadPreviewPdf() {
+  if (!validatePreviewAgent()) return;
 
-//   if (typeof html2pdf === "undefined") {
-//     alert("تعذر تحميل مكتبة حفظ PDF.");
-//     return;
-//   }
+  if (typeof html2pdf === "undefined") {
+    alert("تعذر تحميل مكتبة حفظ PDF.");
+    return;
+  }
 
-//   updatePreviewWatermark();
+  updatePreviewWatermark();
 
-//   const s1 = document.getElementById("s1");
-//   const s2 = document.getElementById("s2");
+  const s1 = document.getElementById("s1");
+  const s2 = document.getElementById("s2");
 
-//   const prevS1 = s1 ? s1.className : "";
-//   const prevS2 = s2 ? s2.className : "";
+  const prevS1 = s1 ? s1.className : "";
+  const prevS2 = s2 ? s2.className : "";
 
-//   try {
-//     if (s1) s1.classList.remove("active");
-//     if (s2) s2.classList.add("active");
+  try {
+    if (s1) s1.classList.remove("active");
+    if (s2) s2.classList.add("active");
 
-//     document.body.classList.add("pdf-mode");
+    document.body.classList.add("pdf-mode");
 
-//     const options = {
-//       margin: 8,
-//       filename: "طلب_مميكن.pdf",
-//       image: { type: "jpeg", quality: 0.98 },
-//       html2canvas: {
-//         scale: 2,
-//         useCORS: true
-//       },
-//       jsPDF: {
-//         unit: "mm",
-//         format: "a4",
-//         orientation: "portrait"
-//       }
-//     };
+    const options = {
+      margin: 8,
+      filename: "طلب_مميكن.pdf",
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true
+      },
+      jsPDF: {
+        unit: "mm",
+        format: "a4",
+        orientation: "portrait"
+      }
+    };
 
-//     await html2pdf()
-//       .set(options)
-//       .from(s2)
-//       .save();
+    await html2pdf()
+      .set(options)
+      .from(s2)
+      .save();
 
-//   } catch (error) {
-//     console.error("PDF Error:", error);
-//     alert("حدث خطأ أثناء حفظ ملف PDF.");
-//   } finally {
-//     document.body.classList.remove("pdf-mode");
+  } catch (error) {
+    console.error("PDF Error:", error);
+    alert("حدث خطأ أثناء حفظ ملف PDF.");
+  } finally {
+    document.body.classList.remove("pdf-mode");
 
-//     if (s1) s1.className = prevS1;
-//     if (s2) s2.className = prevS2;
-//   }
-// }
-
-// async function downloadPreviewPdf() {
-//   if (!validatePreviewAgent()) return;
-
-//   if (typeof html2pdf === "undefined") {
-//     alert("تعذر تحميل مكتبة حفظ PDF.");
-//     return;
-//   }
-
-//   updatePreviewWatermark();
-
-//   const s1 = document.getElementById("s1");
-//   const s2 = document.getElementById("s2");
-
-//   if (!s2) return;
-
-//   const prevS1 = s1 ? s1.className : "";
-//   const prevS2 = s2.className;
-
-//   try {
-//     if (s1) s1.classList.remove("active");
-//     s2.classList.add("active");
-
-//     document.body.classList.add("pdf-mode");
-
-//     // إتاحة تحديث ظهور العلامة المائية قبل التقاط الصفحة
-//     await new Promise(resolve => setTimeout(resolve, 300));
-
-//     const options = {
-//       margin: [5, 5, 5, 5],
-//       filename: "طلب_مميكن.pdf",
-
-//       image: {
-//         type: "jpeg",
-//         quality: 0.98
-//       },
-
-//       html2canvas: {
-//         scale: 2,
-//         useCORS: true,
-//         backgroundColor: "#ffffff",
-//         scrollY: 0,
-//         windowWidth: s2.scrollWidth
-//       },
-
-//       pagebreak: {
-//         mode: ["css", "legacy"]
-//       },
-
-//       jsPDF: {
-//         unit: "mm",
-//         format: "a4",
-//         orientation: "portrait"
-//       }
-//     };
-
-//     await html2pdf()
-//       .set(options)
-//       .from(s2)
-//       .save();
-
-//   } catch (error) {
-//     console.error("PDF Error:", error);
-//     alert("حدث خطأ أثناء حفظ ملف PDF.");
-
-//   } finally {
-//     document.body.classList.remove("pdf-mode");
-
-//     if (s1) s1.className = prevS1;
-//     s2.className = prevS2;
-//   }
-// }
+    if (s1) s1.className = prevS1;
+    if (s2) s2.className = prevS2;
+  }
+}
 
 async function downloadPreviewPdf() {
   if (!validatePreviewAgent()) return;
@@ -1758,15 +1686,11 @@ async function downloadPreviewPdf() {
 
   const s1 = document.getElementById("s1");
   const s2 = document.getElementById("s2");
-  const watermark = document.getElementById("watermarkLayerPreview");
 
   if (!s2) return;
 
   const prevS1 = s1 ? s1.className : "";
   const prevS2 = s2.className;
-  const prevWatermarkVisibility = watermark
-    ? watermark.style.visibility
-    : "";
 
   try {
     if (s1) s1.classList.remove("active");
@@ -1774,23 +1698,8 @@ async function downloadPreviewPdf() {
 
     document.body.classList.add("pdf-mode");
 
+    // إتاحة تحديث ظهور العلامة المائية قبل التقاط الصفحة
     await new Promise(resolve => setTimeout(resolve, 300));
-
-    // تصوير العلامة المائية بصورة مستقلة
-    let watermarkImage = null;
-
-    if (watermark) {
-      const watermarkCanvas = await html2canvas(watermark, {
-        scale: 2,
-        backgroundColor: null,
-        useCORS: true
-      });
-
-      watermarkImage = watermarkCanvas.toDataURL("image/png");
-
-      // إخفاء العلامة أثناء إنشاء صفحات المحتوى
-      watermark.style.visibility = "hidden";
-    }
 
     const options = {
       margin: [5, 5, 5, 5],
@@ -1820,32 +1729,10 @@ async function downloadPreviewPdf() {
       }
     };
 
-    const worker = html2pdf()
+    await html2pdf()
       .set(options)
       .from(s2)
-      .toPdf();
-
-    const pdf = await worker.get("pdf");
-
-    // إضافة العلامة المائية إلى كل صفحات PDF
-    if (watermarkImage) {
-      const totalPages = pdf.internal.getNumberOfPages();
-
-      for (let page = 1; page <= totalPages; page++) {
-        pdf.setPage(page);
-
-        pdf.addImage(
-          watermarkImage,
-          "PNG",
-          0,
-          0,
-          210,
-          297
-        );
-      }
-    }
-
-    await pdf.save("طلب_مميكن.pdf");
+      .save();
 
   } catch (error) {
     console.error("PDF Error:", error);
@@ -1854,14 +1741,11 @@ async function downloadPreviewPdf() {
   } finally {
     document.body.classList.remove("pdf-mode");
 
-    if (watermark) {
-      watermark.style.visibility = prevWatermarkVisibility;
-    }
-
     if (s1) s1.className = prevS1;
     s2.className = prevS2;
   }
 }
+
 
 /* =========================================
    15) تحريك مؤشر الخطوات
