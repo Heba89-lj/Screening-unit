@@ -1359,14 +1359,22 @@ document.getElementById("f1").addEventListener("submit", async e => {
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({
-        nationalId: nationalId,
-        phoneNumber: p,
-        requestType: "طلب سابق",
-        serviceType: "طلب مميكن",
-                     source: "momiknRequest"
+      // body: JSON.stringify({
+      //   nationalId: nationalId,
+      //   phoneNumber: p,
+      //   requestType: "طلب سابق",
+      //   serviceType: "طلب مميكن",
+      //                source: "momiknRequest"
 
-      })
+      // })
+       body: JSON.stringify({
+  source: "momiknRequest",
+  nationalId: String(applicantData.nationalId || nid?.value || "").trim(),
+  inspectionNumber: String(applicantData.inspectionNumber || colO?.value || "").trim(),
+  phoneNumber: p,
+  requestType: "طلب سابق",
+  serviceType: "طلب مميكن"
+})
     });
 
     const data = await response.json();
