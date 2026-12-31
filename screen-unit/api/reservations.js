@@ -160,20 +160,24 @@ async function readBookingSheet(token) {
 //   }
 
 //   const rows = data.values?.slice(1) || [];
-
-//   const searchId = normalize(nationalId);
+//   const searchId = normalize(nationalId).toUpperCase();
 
 //   const match = rows.find(row => {
-//     const cell = normalize(row[2] || "");
+//     const cell = normalize(row[2] || "")
+//       .replace(/جوازسفر/g, "")
+//       .toUpperCase();
 
-//     const ids = cell.match(/\d{14}/g) || [];
+//     if (/^\d{14}$/.test(searchId)) {
+//       const ids = cell.match(/\d{14}/g) || [];
+//       return ids.includes(searchId);
+//     }
 
-//     return ids.includes(searchId);
+//     return cell.includes(searchId);
 //   });
 
 //   return match ? String(match[14] || "").trim() : "";
 // }
-async function findInspectionNumber(nationalId) {
+async function findInspectionNumber(nationalId, requestedInspectionNumber = "") {
   const url =
     `https://sheets.googleapis.com/v4/spreadsheets/${OLD_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:O")}?key=${GOOGLE_API_KEY}`;
 
@@ -186,22 +190,34 @@ async function findInspectionNumber(nationalId) {
 
   const rows = data.values?.slice(1) || [];
   const searchId = normalize(nationalId).toUpperCase();
+  const cleanSearchId = searchId.replace(/[-_]/g, "");
+  const cleanInspection = normalize(requestedInspectionNumber);
 
   const match = rows.find(row => {
     const cell = normalize(row[2] || "")
       .replace(/جوازسفر/g, "")
       .toUpperCase();
+    const rowInspection = normalize(row[14] || "");
 
+    // 1) لو رقم الفحص موجود ومطابق، نقبل الصف مباشرة
+    if (cleanInspection && rowInspection === cleanInspection) {
+      return true;
+    }
+
+    // 2) لو رقم قومي واحد 14 رقم
     if (/^\d{14}$/.test(searchId)) {
       const ids = cell.match(/\d{14}/g) || [];
       return ids.includes(searchId);
     }
 
-    return cell.includes(searchId);
+    // 3) مطابقة النص كما هو أو بدون شرط
+    const cleanCell = cell.replace(/[-_]/g, "");
+    return cell.includes(searchId) || cleanCell.includes(cleanSearchId);
   });
 
   return match ? String(match[14] || "").trim() : "";
 }
+
 async function saveBooking(token, booking) {
   const url =
     `https://sheets.googleapis.com/v4/spreadsheets/${BOOKING_SHEET_ID}/values/${encodeURIComponent("Sheet1!A:H")}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`;
@@ -334,15 +350,26 @@ export default async function handler(req, res) {
       });
     }
 
-    const {
-      nationalId,
-      phoneNumber,
-      requestType,
-      serviceType
-    } = req.body || {};
+    // const {
+    //   nationalId,
+    //   phoneNumber,
+    //   requestType,
+    //   serviceType
+    // } = req.body || {};
 
-    const id = normalize(nationalId);
-    const phone = normalize(phoneNumber);
+    // const id = normalize(nationalId);
+    // const phone = normalize(phoneNumber);
+const {
+  nationalId,
+  phoneNumber,
+  requestType,
+  serviceType,
+  inspectionNumber: bodyInspectionNumber
+} = req.body || {};
+
+const rawNationalId = String(nationalId || "").trim();
+const id = normalize(nationalId);
+const phone = normalize(phoneNumber);
 
     // if (!/^\d{14}$/.test(id)) {
     //   return res.status(400).json({
@@ -413,17 +440,26 @@ export default async function handler(req, res) {
 
     let inspectionNumber = "";
 
-    if (requestType === "طلب سابق") {
-      inspectionNumber = await findInspectionNumber(id);
+    // if (requestType === "طلب سابق") {
+    //   inspectionNumber = await findInspectionNumber(id);
 
-      if (!inspectionNumber) {
-        return res.status(404).json({
-          ok: false,
-          message: "الرقم القومي غير موجود ضمن الطلبات السابقة"
-        });
-      }
-    }
+    //   if (!inspectionNumber) {
+    //     return res.status(404).json({
+    //       ok: false,
+    //       message: "الرقم القومي غير موجود ضمن الطلبات السابقة"
+    //     });
+    //   }
+    // }
+if (requestType === "طلب سابق") {
+  inspectionNumber = await findInspectionNumber(id, bodyInspectionNumber);
 
+  if (!inspectionNumber) {
+    return res.status(404).json({
+      ok: false,
+      message: "الرقم القومي غير موجود ضمن الطلبات السابقة"
+    });
+  }
+}
   
     const token = await getGoogleAccessToken();
       const rows = await readBookingSheet(token);
@@ -432,7 +468,11 @@ const slot = chooseBookingDate(rows, requestType, serviceType);
 
 // منع تكرار نفس الرقم في نفس يوم الموعد
 const alreadyBooked = rows.some(row => {
-  const savedId = String(row[1] || "").trim().toUpperCase();
+  // const savedId = String(row[1] || "").trim().toUpperCase();
+  const savedId = normalize(row[1] || "").toUpperCase();
+// ...
+return savedId === id.toUpperCase() && bookingDate === slot.date;
+
   const savedDate = String(row[3] || "").trim();
 
   let bookingDate = savedDate;
@@ -462,7 +502,8 @@ if (alreadyBooked) {
 
       const booking = {
         queueNumber: slot.queueNumber,
-        nationalId: id,
+        // nationalId: id,
+          nationalId: rawNationalId, // يتحفظ زي ما هو من الشيت
         phoneNumber: phone,
         date: slot.date,
         dayName: slot.dayName,
