@@ -707,58 +707,7 @@ function validatePreviewAgent() {
    14) حفظ PDF والطباعة
 ========================================= */
 
-async function downloadPreviewPdf() {
-  if (!validatePreviewAgent()) return;
 
-  if (typeof html2pdf === "undefined") {
-    alert("تعذر تحميل مكتبة حفظ PDF.");
-    return;
-  }
-
-  updatePreviewWatermark();
-
-  const s1 = document.getElementById("s1");
-  const s2 = document.getElementById("s2");
-
-  const prevS1 = s1 ? s1.className : "";
-  const prevS2 = s2 ? s2.className : "";
-
-  try {
-    if (s1) s1.classList.remove("active");
-    if (s2) s2.classList.add("active");
-
-    document.body.classList.add("pdf-mode");
-
-    const options = {
-      margin: 8,
-      filename: "طلب_مميكن.pdf",
-      image: { type: "jpeg", quality: 0.98 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true
-      },
-      jsPDF: {
-        unit: "mm",
-        format: "a4",
-        orientation: "portrait"
-      }
-    };
-
-    await html2pdf()
-      .set(options)
-      .from(s2)
-      .save();
-
-  } catch (error) {
-    console.error("PDF Error:", error);
-    alert("حدث خطأ أثناء حفظ ملف PDF.");
-  } finally {
-    document.body.classList.remove("pdf-mode");
-
-    if (s1) s1.className = prevS1;
-    if (s2) s2.className = prevS2;
-  }
-}
 
 async function downloadPreviewPdf() {
   if (!validatePreviewAgent()) return;
