@@ -107,37 +107,76 @@ if (phone) {
    5) العلامة المائية
 ========================================= */
 
+// function updatePreviewWatermark() {
+//   const mixVal =
+//     document.getElementById("mMix")?.value ||
+//     colO?.value ||
+//     "-";
+
+//   const nidVal =
+//     document.getElementById("mNid")?.value ||
+//     nid?.value ||
+//     "-";
+
+//   const nameVal = applicantData.selfName || "-";
+
+//   const l2 = document.getElementById("wmLine2");
+//   const l3 = document.getElementById("wmLine3");
+
+//   if (l2) {
+//     l2.textContent = `رقم الفحص: ${mixVal} | الرقم القومي: ${nidVal}`;
+//   }
+
+//   if (l3) {
+//     l3.textContent = `الاسم: ${nameVal}`;
+//   }
+
+//   const layer = document.getElementById("watermarkLayerPreview");
+
+//   if (!layer) return;
+
+//   const text = `نيابة الشئون الاقتصادية وغسل الاموال بالإسكندرية
+// رقم الفحص: ${mixVal} | الرقم القومي: ${nidVal}
+// الاسم: ${nameVal}`;
+
+//   layer.replaceChildren();
+
+//   for (let i = 0; i < 4; i++) {
+//     const item = document.createElement("div");
+//     item.className = "watermark-item";
+//     item.textContent = text;
+//     layer.appendChild(item);
+//   }
+// }
 function updatePreviewWatermark() {
-  const mixVal =
-    document.getElementById("mMix")?.value ||
-    colO?.value ||
+  const turnVal =
+    document.getElementById("bNum")?.value?.trim() ||
+    applicantData.bookingNumber ||
     "-";
 
-  const nidVal =
-    document.getElementById("mNid")?.value ||
-    nid?.value ||
+  const appType = document.getElementById("appType")?.value || "";
+  const clientName =
+    (appType === "agent"
+      ? document.querySelector("#agentBox textarea")?.value
+      : document.querySelector("#selfBox textarea")?.value) ||
+    applicantData.selfName ||
     "-";
-
-  const nameVal = applicantData.selfName || "-";
 
   const l2 = document.getElementById("wmLine2");
   const l3 = document.getElementById("wmLine3");
 
   if (l2) {
-    l2.textContent = `رقم الفحص: ${mixVal} | الرقم القومي: ${nidVal}`;
+    l2.textContent = `اسم الموكل: ${clientName.trim() || "-"}`;
   }
 
   if (l3) {
-    l3.textContent = `الاسم: ${nameVal}`;
+    l3.textContent = `رقم الدور: ${turnVal}`;
   }
 
   const layer = document.getElementById("watermarkLayerPreview");
-
   if (!layer) return;
 
-  const text = `نيابة الشئون الاقتصادية وغسل الاموال بالإسكندرية
-رقم الفحص: ${mixVal} | الرقم القومي: ${nidVal}
-الاسم: ${nameVal}`;
+  const text = `نيابة الشئون الاقتصادية وغسل الاموال بالإسكندرية\nاسم الموكل: ${clientName.trim() || "-"}\nرقم الدور: ${turnVal}`;
 
   layer.replaceChildren();
 
@@ -148,7 +187,6 @@ function updatePreviewWatermark() {
     layer.appendChild(item);
   }
 }
-
 /* =========================================
    6) تعبئة بيانات الطلب تلقائيًا
 ========================================= */
