@@ -967,3 +967,69 @@ textarea[readonly] {
     }
 }
 
+/* إعدادات حفظ PDF */
+body.pdf-mode #downloadPdfBtn,
+body.pdf-mode .side-stepper,
+body.pdf-mode .topbar,
+body.pdf-mode .hide-in-pdf,
+body.pdf-mode .actions {
+  display: none !important;
+}
+
+body.pdf-mode #s2,
+body.pdf-mode #s2 .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 12px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+body.pdf-mode input,
+body.pdf-mode textarea,
+body.pdf-mode select {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  height: auto !important;
+  min-height: 36px;
+  box-sizing: border-box !important;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  .side-stepper,
+  .topbar,
+  #downloadPdfBtn,
+  .hide-in-pdf,
+  .actions {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #s2,
+  #s2 .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  input,
+  textarea,
+  select {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+  }
+}
