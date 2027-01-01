@@ -570,6 +570,8 @@ document.getElementById("appType").addEventListener("change", function () {
     "hidden",
     this.value !== "agent"
   );
+     updatePreviewWatermark();
+
 });
 
 /* =========================================
