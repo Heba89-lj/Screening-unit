@@ -984,6 +984,7 @@ body.pdf-mode #s2 .container {
   padding: 12px !important;
   box-shadow: none !important;
   transform: none !important;
+zoom: 1 !important;
 }
 
 body.pdf-mode input,
@@ -1000,7 +1001,7 @@ body.pdf-mode select {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 8mm;
+    margin: 5mm;
   }
 
   .side-stepper,
