@@ -644,28 +644,50 @@ body.pdf-mode .print-field-value {
   }
 
   #s2 .inline-field {
-    flex-wrap: wrap !important;
-    align-items: flex-start !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+  }
+  #s2 .inline-field p.lbl {
+    padding-top: 0 !important;
   }
 
   #s2 .print-field-value {
     display: block !important;
     width: 100% !important;
-    padding: 6px 10px !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 7px 11px !important;
     border: 1px solid #94a3b8 !important;
     border-radius: 6px !important;
     background: #f8fafc !important;
     color: #003366 !important;
     font-size: 12px !important;
     font-weight: 700 !important;
-    line-height: 1.5 !important;
+    line-height: 1.6 !important;
     white-space: pre-wrap !important;
     overflow-wrap: anywhere !important;
     word-break: break-word !important;
     overflow: visible !important;
     height: auto !important;
-    min-height: 30px !important;
+    min-height: 32px !important;
     box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+
+  #s2 .section-box,
+  #s2 .booking-row,
+  #s2 .top-request-row,
+  #s2 #ackBox {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #s2 .acknowledgment-sign-note {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin-top: 14px !important;
   }
 
   #s2 .hq-footer {
@@ -704,4 +726,25 @@ body.pdf-mode .print-field-value {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
+}
+
+
+body.pdf-mode #s2 .container > *:not(.watermark-layer):not(.print-watermark-svg) {
+  position: relative;
+  z-index: 2;
+}
+
+body.pdf-mode #s2 .watermark-layer,
+body.pdf-mode #s2 #watermarkLayerPreview {
+  display: grid !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  opacity: 0.14 !important;
+  pointer-events: none !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 28px 18px !important;
+  padding: 36px 16px !important;
+  align-content: center !important;
+  overflow: hidden !important;
 }
