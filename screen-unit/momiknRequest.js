@@ -2204,7 +2204,7 @@ function buildPrintValues() {
   const container = document.querySelector("#s2 .container");
   if (!container) return;
 
-  container.querySelectorAll(".print-field-value").forEach(n => n.remove());
+  document.querySelectorAll(".print-field-value").forEach(n => n.remove());
 
   container.querySelectorAll("input, select, textarea").forEach(el => {
     if (el.type === "hidden") return;
@@ -2271,12 +2271,12 @@ function applyPrintBoxOrder(container) {
 
   const appType = document.getElementById("appType")?.value || "self";
   const orderIds = appType === "agent"
-    ? ["bookingBox", "requestMetaBox", "agentTop", "agentBox", "selfBox", "ackBox"]
-    : ["bookingBox", "requestMetaBox", "selfBox", "agentTop", "agentBox", "ackBox"];
+    ? ["bookingBox", "requestMetaBox", "agentTop", "agentBox"]
+    : ["bookingBox", "requestMetaBox", "selfBox"];
 
   const presentNodes = orderIds
     .map(id => document.getElementById(id))
-    .filter(el => el && container.contains(el));
+    .filter(el => el && container.contains(el) && !el.classList.contains("hidden"));
 
   if (presentNodes.length < 2) return () => {};
 
@@ -2286,8 +2286,11 @@ function applyPrintBoxOrder(container) {
     return { el, ph };
   });
 
+  const footer = container.querySelector(".hq-footer");
   presentNodes.forEach(el => {
-    if (!el.classList.contains("hidden")) {
+    if (footer) {
+      container.insertBefore(el, footer);
+    } else {
       container.appendChild(el);
     }
   });
@@ -2392,6 +2395,16 @@ function renderWatermarkLayers(snapshot) {
 
   const fullText = `${wm.line1}\n${wm.line2}\n${wm.line3}`;
   layer.replaceChildren();
+  layer.style.display = "grid";
+  layer.style.position = "absolute";
+  layer.style.inset = "0";
+  layer.style.zIndex = "1";
+  layer.style.opacity = "0.14";
+  layer.style.pointerEvents = "none";
+  layer.style.gridTemplateColumns = "repeat(2, 1fr)";
+  layer.style.gap = "26px 18px";
+  layer.style.padding = "32px 16px";
+  layer.style.alignContent = "center";
 
   for (let i = 0; i < 6; i++) {
     const item = document.createElement("div");
@@ -2422,24 +2435,29 @@ function getRequestPdfFilename(snapshot) {
 function ensureAcknowledgmentNote(container) {
   if (!container) return;
   container.querySelectorAll(".acknowledgment-sign-note").forEach(n => n.remove());
-  const ackBox = container.querySelector("#ackBox");
+  const ackBox = document.getElementById("ackBox");
   if (ackBox) {
-    ackBox.style.display = "none";
+    ackBox.style.setProperty("display", "none", "important");
   }
   const note = document.createElement("div");
   note.className = "acknowledgment-sign-note";
   note.dataset.patchGenerated = "1";
-  note.style.marginTop = "16px";
-  note.style.padding = "10px 14px";
+  note.style.marginTop = "12px";
+  note.style.padding = "8px 12px";
   note.style.border = "1px solid #cbd5e1";
   note.style.borderRadius = "8px";
   note.style.background = "#f8fafc";
   note.style.textAlign = "left";
   note.style.fontWeight = "800";
-  note.style.fontSize = "13px";
+  note.style.fontSize = "12.5px";
   note.style.color = "#003366";
   note.textContent = "المقر بما فيه / ........................................";
-  container.appendChild(note);
+  const footer = container.querySelector(".hq-footer");
+  if (footer) {
+    container.insertBefore(note, footer);
+  } else {
+    container.appendChild(note);
+  }
 }
 
 function cleanupAcknowledgmentNote(container) {
@@ -2455,11 +2473,11 @@ function applySinglePageFit(target) {
   const prevTransformOrigin = target.style.transformOrigin;
   const prevWidth = target.style.width;
 
-  const maxSafeHeight = 1060;
+  const maxSafeHeight = 980;
   const currentHeight = target.scrollHeight || target.offsetHeight || 0;
 
   if (currentHeight > maxSafeHeight) {
-    const ratio = Math.max(0.58, Number((maxSafeHeight / currentHeight).toFixed(3)));
+    const ratio = Math.max(0.52, Number((maxSafeHeight / currentHeight).toFixed(3)));
     target.style.transformOrigin = "top center";
     target.style.transform = `scale(${ratio})`;
     target.style.width = `${(100 / ratio).toFixed(2)}%`;
