@@ -2241,35 +2241,46 @@ function buildPrintValues() {
     }
   });
 
-  // تجميع رقم التوكيل وحرف التوكيل وسنة التوكيل في صف واحد في الطباعة و PDF
+  // تجميع رقم التوكيل وحرف التوكيل وسنة التوكيل في صف ثلاثي واحد نظيف (بدون تكرار)
   const powerIds = ["pPowerNum", "pPowerLetter", "pPowerYear"];
-  const powerBoxes = powerIds
-    .map(id => {
-      const inp = document.getElementById(id);
-      if (!inp || !inp.nextElementSibling || !inp.nextElementSibling.classList.contains("print-field-value")) return null;
-      const wrap = document.createElement("div");
-      wrap.className = "print-power-item";
-      const lblText =
-        id === "pPowerNum" ? "رقم التوكيل" :
-        id === "pPowerLetter" ? "حرف التوكيل" : "سنة التوكيل";
-      const lbl = document.createElement("div");
-      lbl.className = "print-power-lbl";
-      lbl.textContent = lblText;
-      wrap.appendChild(lbl);
-      wrap.appendChild(inp.nextElementSibling);
-      return wrap;
-    })
-    .filter(Boolean);
-
-  if (powerBoxes.length === 3) {
+  const powerInputs = powerIds.map(id => document.getElementById(id)).filter(Boolean);
+  if (powerInputs.length === 3 && !powerInputs.some(el => el.closest(".hidden"))) {
+    const labels = {
+      pPowerNum: "رقم التوكيل",
+      pPowerLetter: "حرف التوكيل",
+      pPowerYear: "سنة التوكيل"
+    };
     const row = document.createElement("div");
     row.className = "print-field-value print-power-row";
-    row.style.display = "grid";
-    row.style.gridTemplateColumns = "repeat(3, 1fr)";
-    row.style.gap = "8px";
-    row.style.direction = "rtl";
+
+    powerIds.forEach(id => {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      const oldBox = inp.nextElementSibling;
+      const valText = (oldBox && oldBox.classList.contains("print-field-value"))
+        ? oldBox.textContent
+        : ((inp.value || "").trim() || "—");
+      if (oldBox && oldBox.classList.contains("print-field-value")) {
+        oldBox.remove();
+      }
+
+      const item = document.createElement("div");
+      item.className = "print-power-item";
+
+      const lbl = document.createElement("div");
+      lbl.className = "print-power-lbl";
+      lbl.textContent = labels[id];
+
+      const val = document.createElement("div");
+      val.className = "print-power-val";
+      val.textContent = valText;
+
+      item.appendChild(lbl);
+      item.appendChild(val);
+      row.appendChild(item);
+    });
+
     const firstInp = document.getElementById("pPowerNum");
-    powerBoxes.forEach(w => row.appendChild(w));
     if (firstInp) firstInp.insertAdjacentElement("afterend", row);
   }
 }
@@ -2427,8 +2438,8 @@ function renderWatermarkLayers(snapshot) {
 
   const fullText = `${wm.line1}\n${wm.line2}\n${wm.line3}`;
   layer.replaceChildren();
-  const isPdfOrPrint = document.body.classList.contains("pdf-mode");
-  layer.style.display = isPdfOrPrint ? "grid" : "none";
+  const isPdfMode = document.body.classList.contains("pdf-mode");
+  layer.style.display = isPdfMode ? "grid" : "";
   layer.style.position = "absolute";
   layer.style.inset = "0";
   layer.style.zIndex = "1";
@@ -2502,23 +2513,24 @@ function cleanupAcknowledgmentNote(container) {
 
 function applySinglePageFit(target) {
   if (!target) return () => {};
+  const prevZoom = target.style.zoom;
   const prevTransform = target.style.transform;
-  const prevTransformOrigin = target.style.transformOrigin;
   const prevWidth = target.style.width;
 
-  const maxSafeHeight = 980;
+  target.style.transform = "none";
+  target.style.width = "100%";
+
+  const maxSafeHeight = 1040;
   const currentHeight = target.scrollHeight || target.offsetHeight || 0;
 
   if (currentHeight > maxSafeHeight) {
-    const ratio = Math.max(0.52, Number((maxSafeHeight / currentHeight).toFixed(3)));
-    target.style.transformOrigin = "top center";
-    target.style.transform = `scale(${ratio})`;
-    target.style.width = `${(100 / ratio).toFixed(2)}%`;
+    const ratio = Math.max(0.62, Number((maxSafeHeight / currentHeight).toFixed(3)));
+    target.style.zoom = String(ratio);
   }
 
   return () => {
+    target.style.zoom = prevZoom;
     target.style.transform = prevTransform;
-    target.style.transformOrigin = prevTransformOrigin;
     target.style.width = prevWidth;
   };
 }
