@@ -764,20 +764,9 @@ body.pdf-mode .ack-box {
   display: none !important;
 }
 
-body.pdf-mode #s2 .container {
-  overflow: hidden !important;
-}
 
-@media print {
-  #ackBox,
-  .ack-box {
-    display: none !important;
-  }
-  #s2 .container {
-    overflow: hidden !important;
-    padding: 8px 12px !important;
-  }
-}
+
+
 
 
 #s2:not(.active) .watermark-layer,
@@ -828,16 +817,7 @@ body:not(.pdf-mode) #watermarkLayerPreview {
   min-height: 0 !important;
 }
 
-@media print {
-  #watermarkLayerPreview,
-  .watermark-layer {
-    display: none !important;
-  }
-  #ackBox,
-  .ack-box {
-    display: none !important;
-  }
-}
+
 
 
 .grid-2 > div,
@@ -857,8 +837,25 @@ body:not(.pdf-mode) #watermarkLayerPreview {
   word-break: break-word !important;
 }
 
+/* === v9 Clean Sync: Input Form + PDF + Print === */
+/* صف التوكيل الثلاثي في نموذج الإدخال (سطر واحد من 3 خانات) */
+#agentBox .power-row,
+#agentTop .power-row,
+.power-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  direction: rtl;
+  align-items: start;
+}
 
-/* === v8 Final Fixes === */
+#agentBox .power-row > div,
+#agentTop .power-row > div,
+.power-row-3 > div {
+  min-width: 0;
+}
+
+/* إخفاء الحقول الأصلية داخل #s2 في وضع PDF لمنع التكرار */
 body.pdf-mode #s2 input,
 body.pdf-mode #s2 select,
 body.pdf-mode #s2 textarea {
@@ -884,9 +881,10 @@ body.pdf-mode #s2 .print-field-value {
   box-sizing: border-box !important;
 }
 
+/* صف التوكيل الثلاثي في PDF */
 body.pdf-mode #s2 .print-power-row {
   display: grid !important;
-  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 8px !important;
   direction: rtl !important;
   background: transparent !important;
@@ -894,16 +892,33 @@ body.pdf-mode #s2 .print-power-row {
   padding: 0 !important;
 }
 
+/* صف التوكيل الثلاثي في الطباعة */
 @media print {
-  .print-power-row {
+  #s2 .print-power-row {
     display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 8px !important;
     direction: rtl !important;
     background: transparent !important;
     border: none !important;
     padding: 0 !important;
   }
+}
+
+.print-power-item {
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: #f8fafc;
+  text-align: center;
+  min-width: 0;
+}
+
+.print-power-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #475569;
+  margin-bottom: 3px;
 }
 
 .print-power-val {
@@ -915,22 +930,36 @@ body.pdf-mode #s2 .print-power-row {
   word-break: break-word;
 }
 
+/* منع الظل والقص في PDF والطباعة */
 body.pdf-mode #s2 .container {
   overflow: visible !important;
   box-shadow: none !important;
+  zoom: 1 !important;
+  transform: none !important;
 }
 
 @media print {
   #s2 .container {
     overflow: visible !important;
     box-shadow: none !important;
+    zoom: 1 !important;
+    transform: none !important;
   }
 }
 
+/* إبقاء خانة الإقرار واحدة فقط في الأسفل */
 body.pdf-mode #s2 .acknowledgment-sign-note ~ .acknowledgment-sign-note,
 body.pdf-mode #s2 #ackBox,
 body.pdf-mode #s2 .ack-box {
   display: none !important;
+}
+
+@media print {
+  #s2 #ackBox,
+  #s2 .ack-box,
+  #s2 .acknowledgment-sign-note ~ .acknowledgment-sign-note {
+    display: none !important;
+  }
 }
 
 /* حصر العلامة المائية في PDF والطباعة فقط */
@@ -959,9 +988,40 @@ body.pdf-mode #s2 .watermark-layer {
     opacity: 0.14 !important;
     pointer-events: none !important;
   }
-  #s2 #ackBox,
-  #s2 .ack-box,
-  #s2 .acknowledgment-sign-note ~ .acknowledgment-sign-note {
-    display: none !important;
+}
+
+
+/* === v10 Final Clean Sync === */
+#agentBox .power-row,
+#agentTop .power-row,
+.power-row-3,
+body.pdf-mode #s2 .print-power-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  direction: rtl !important;
+  align-items: start !important;
+}
+
+@media print {
+  #s2 .print-power-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    direction: rtl !important;
+    align-items: start !important;
   }
+  #s2 .container {
+    overflow: visible !important;
+    box-shadow: none !important;
+    zoom: 1 !important;
+    transform: none !important;
+  }
+}
+
+body.pdf-mode #s2 .container {
+  overflow: visible !important;
+  box-shadow: none !important;
+  zoom: 1 !important;
+  transform: none !important;
 }
