@@ -778,3 +778,81 @@ body.pdf-mode #s2 .container {
     padding: 8px 12px !important;
   }
 }
+
+
+#s2:not(.active) .watermark-layer,
+#s2:not(.active) #watermarkLayerPreview,
+body:not(.pdf-mode) #watermarkLayerPreview {
+  display: none !important;
+}
+
+#mCaseNum,
+.caseNumber,
+#selfBox textarea,
+#agentBox textarea,
+#mNid,
+#agentClientNid,
+.print-field-value {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.print-power-row {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.print-power-item {
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.print-power-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #475569;
+  margin-bottom: 3px;
+}
+
+.print-power-item .print-field-value {
+  border: none !important;
+  background: transparent !important;
+  padding: 2px 4px !important;
+  min-height: 0 !important;
+}
+
+@media print {
+  #watermarkLayerPreview,
+  .watermark-layer {
+    display: none !important;
+  }
+  #ackBox,
+  .ack-box {
+    display: none !important;
+  }
+}
+
+
+.grid-2 > div,
+.top-request-row > div,
+.booking-row > div {
+  min-width: 0 !important;
+}
+
+#mCaseNum,
+.caseNumber,
+.print-field-value {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
