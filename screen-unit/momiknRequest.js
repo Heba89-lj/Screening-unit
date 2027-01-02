@@ -148,7 +148,7 @@ if (phone) {
 //     layer.appendChild(item);
 //   }
 // }
-function updatePreviewWatermark() {
+/*function updatePreviewWatermark() {
   const turnVal =
     document.getElementById("bNum")?.value?.trim() ||
     applicantData.bookingNumber ||
@@ -185,6 +185,32 @@ function updatePreviewWatermark() {
     item.className = "watermark-item";
     item.textContent = text;
     layer.appendChild(item);
+  }
+}*/
+function updatePreviewWatermark() {
+  const turnVal =
+    document.getElementById("bNum")?.value?.trim() ||
+    applicantData.bookingNumber ||
+    "-";
+
+  const appType = document.getElementById("appType")?.value || "";
+
+  const clientName =
+    (appType === "agent"
+      ? document.querySelector("#agentBox textarea")?.value
+      : document.querySelector("#selfBox textarea")?.value) ||
+    applicantData.selfName ||
+    "-";
+
+  const l2 = document.getElementById("wmLine2");
+  const l3 = document.getElementById("wmLine3");
+
+  if (l2) {
+    l2.textContent = `اسم الموكل: ${clientName.trim() || "-"}`;
+  }
+
+  if (l3) {
+    l3.textContent = `رقم الدور: ${turnVal}`;
   }
 }
 /* =========================================
