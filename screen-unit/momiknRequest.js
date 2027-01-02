@@ -2204,11 +2204,15 @@ function buildPrintValues() {
   const container = document.querySelector("#s2 .container");
   if (!container) return;
 
-  document.querySelectorAll(".print-field-value").forEach(n => n.remove());
+  container.querySelectorAll(".print-field-value, .print-power-row").forEach(n => n.remove());
+
+  const powerIds = ["pPowerNum", "pPowerLetter", "pPowerYear"];
+  const powerSet = new Set(powerIds);
 
   container.querySelectorAll("input, select, textarea").forEach(el => {
     if (el.type === "hidden") return;
     if (el.closest(".hidden")) return;
+    if (powerSet.has(el.id)) return;
 
     let text = "";
     if (el.tagName === "SELECT") {
@@ -2241,8 +2245,6 @@ function buildPrintValues() {
     }
   });
 
-  // تجميع رقم التوكيل وحرف التوكيل وسنة التوكيل في صف ثلاثي واحد نظيف (بدون تكرار)
-  const powerIds = ["pPowerNum", "pPowerLetter", "pPowerYear"];
   const powerInputs = powerIds.map(id => document.getElementById(id)).filter(Boolean);
   if (powerInputs.length === 3 && !powerInputs.some(el => el.closest(".hidden"))) {
     const labels = {
@@ -2250,19 +2252,14 @@ function buildPrintValues() {
       pPowerLetter: "حرف التوكيل",
       pPowerYear: "سنة التوكيل"
     };
+
     const row = document.createElement("div");
     row.className = "print-field-value print-power-row";
 
     powerIds.forEach(id => {
       const inp = document.getElementById(id);
       if (!inp) return;
-      const oldBox = inp.nextElementSibling;
-      const valText = (oldBox && oldBox.classList.contains("print-field-value"))
-        ? oldBox.textContent
-        : ((inp.value || "").trim() || "—");
-      if (oldBox && oldBox.classList.contains("print-field-value")) {
-        oldBox.remove();
-      }
+      const valText = (inp.value || "").trim() || "—";
 
       const item = document.createElement("div");
       item.className = "print-power-item";
@@ -2281,12 +2278,18 @@ function buildPrintValues() {
     });
 
     const firstInp = document.getElementById("pPowerNum");
-    if (firstInp) firstInp.insertAdjacentElement("afterend", row);
+    const powerContainer =
+      firstInp?.closest(".power-row, .power-row-3") ||
+      firstInp?.closest(".inline-field") ||
+      firstInp;
+    if (powerContainer) {
+      powerContainer.insertAdjacentElement("afterend", row);
+    }
   }
 }
 
 function clearPrintValues() {
-  document.querySelectorAll(".print-field-value").forEach(n => n.remove());
+  document.querySelectorAll(".print-field-value, .print-power-row").forEach(n => n.remove());
 }
 
 function enforceWrapOnPrintFields(root) {
@@ -2517,16 +2520,9 @@ function applySinglePageFit(target) {
   const prevTransform = target.style.transform;
   const prevWidth = target.style.width;
 
+  target.style.zoom = "1";
   target.style.transform = "none";
   target.style.width = "100%";
-
-  const maxSafeHeight = 1040;
-  const currentHeight = target.scrollHeight || target.offsetHeight || 0;
-
-  if (currentHeight > maxSafeHeight) {
-    const ratio = Math.max(0.62, Number((maxSafeHeight / currentHeight).toFixed(3)));
-    target.style.zoom = String(ratio);
-  }
 
   return () => {
     target.style.zoom = prevZoom;
