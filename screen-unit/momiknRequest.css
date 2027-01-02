@@ -856,3 +856,112 @@ body:not(.pdf-mode) #watermarkLayerPreview {
   overflow-wrap: anywhere !important;
   word-break: break-word !important;
 }
+
+
+/* === v8 Final Fixes === */
+body.pdf-mode #s2 input,
+body.pdf-mode #s2 select,
+body.pdf-mode #s2 textarea {
+  display: none !important;
+}
+
+body.pdf-mode #s2 .print-field-value {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 7px 11px !important;
+  border: 1px solid #94a3b8 !important;
+  border-radius: 6px !important;
+  background: #f8fafc !important;
+  color: #003366 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.55 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  box-sizing: border-box !important;
+}
+
+body.pdf-mode #s2 .print-power-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+  direction: rtl !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+@media print {
+  .print-power-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    direction: rtl !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}
+
+.print-power-val {
+  font-size: 12px;
+  font-weight: 800;
+  color: #003366;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+body.pdf-mode #s2 .container {
+  overflow: visible !important;
+  box-shadow: none !important;
+}
+
+@media print {
+  #s2 .container {
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+}
+
+body.pdf-mode #s2 .acknowledgment-sign-note ~ .acknowledgment-sign-note,
+body.pdf-mode #s2 #ackBox,
+body.pdf-mode #s2 .ack-box {
+  display: none !important;
+}
+
+/* حصر العلامة المائية في PDF والطباعة فقط */
+body:not(.pdf-mode) #s2 #watermarkLayerPreview,
+body:not(.pdf-mode) #s2 .watermark-layer {
+  display: none !important;
+}
+
+body.pdf-mode #s2 #watermarkLayerPreview,
+body.pdf-mode #s2 .watermark-layer {
+  display: grid !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  opacity: 0.14 !important;
+  pointer-events: none !important;
+}
+
+@media print {
+  #s2 #watermarkLayerPreview,
+  #s2 .watermark-layer {
+    display: grid !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    opacity: 0.14 !important;
+    pointer-events: none !important;
+  }
+  #s2 #ackBox,
+  #s2 .ack-box,
+  #s2 .acknowledgment-sign-note ~ .acknowledgment-sign-note {
+    display: none !important;
+  }
+}
