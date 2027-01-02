@@ -1503,11 +1503,11 @@ function syncStepperUI(activeTab) {
  if (step1Completed) {
  tab1.textContent = "✓";
  icon1.textContent = "✓";
- label1.textContent = "ط­ط¬ط² ظ…ظٹط¹ط§ط¯ طھظ‚ط¯ظٹظ… • ظ…ظƒطھظ…ظ„ط©";
+ label1.textContent = "حجز ميعاد تقديم • مكتملة";
  } else {
  tab1.textContent = "١";
  icon1.textContent = "⏳";
- label1.textContent = "ط­ط¬ط² ظ…ظٹط¹ط§ط¯ طھظ‚ط¯ظٹظ… • ط¬ط§ط±ظٹ ط§ظ„ط§ظ†طھط¸ط§ط±";
+ label1.textContent = "حجز ميعاد تقديم • جاري الانتظار";
  }
 
  const conn = document.getElementById("stepConnector");
@@ -1523,7 +1523,7 @@ function syncStepperUI(activeTab) {
  } else {
  icon2.textContent = "⏳";
  label2.textContent =
- "طلب استرداد مبلغ مالي • ط¬ط§ط±ظٹ ط§ظ„ط§ظ†طھط¸ط§ط±";
+ "طلب استرداد مبلغ مالي • جاري الانتظار";
  }
 }
 
@@ -1533,7 +1533,7 @@ function showTab(t) {
 
  if (err) {
  err.textContent =
- "ظٹط¬ط¨ ط¥طھظ…ط§ظ… ط§ظ„ط®ط·ظˆط© ١ ط£ظˆظ„ط§ظ‹ ظˆط¥ط¯ط®ط§ظ„ ط±ظ‚ظ… ظ…ظˆط¨ط§ظٹظ„ طµط­ظٹط­ ظ„ظ„ط§ظ†طھظ‚ط§ظ„ ط¥ظ„ظ‰ ط§ظ„ط®ط·ظˆط© ٢.";
+ "يجب إتمام الخطوة ١ أولًا وإدخال رقم موبايل صحيح للانتقال إلى الخطوة ٢.";
  }
 
  syncStepperUI("s1");
@@ -1576,7 +1576,7 @@ document.getElementById("f1").addEventListener("submit", async e => {
 
  // if (!/^\d{14}$/.test(nationalId)) {
  // err.textContent =
- // "ط¨ظٹط§ظ†ط§طھ ط§ظ„ط±ظ‚ظ… ط§ظ„ظ‚ظˆظ…ظٹ ط؛ظٹط± ظ…ظˆط¬ظˆط¯ط© ط£ظˆ ط؛ظٹط± طµط­ظٹط­ط©. ط§ط±ط¬ط¹ ظ„طµظپط­ط© ط§ظ„ط§ط³طھظپط³ط§ط±.";
+ // "بيانات الرقم القومي غير موجودة أو غير صحيحة. ارجع لصفحة الاستفسار.";
  // return;
  // }
 
@@ -1625,23 +1625,23 @@ document.getElementById("f1").addEventListener("submit", async e => {
  );
  }
 
- // ط±ظ‚ظ… ط§ظ„ط­ط¬ط² ط§ظ„ط­ظ‚ظٹظ‚ظٹ ظ…ظ† ط§ظ„ط³ظٹط±ظپط±
+ // رقم الحجز الحقيقي من السيرفر
  const bookingNumber = data.queueNumber;
 
- // طھط§ط±ظٹط® ط§ظ„ط­ط¬ط² ط§ظ„ط­ظ‚ظٹظ‚ظٹ ظ…ظ† ط§ظ„ط³ظٹط±ظپط±
+ // تاريخ الحجز الحقيقي من السيرفر
  const bookingDate = data.date;
 
  // رقم الفحص
  const actualInspectionNumber =
  data.inspectionNumber || applicantData.inspectionNumber;
 
- // طھط­ط¯ظٹط« ط¨ظٹط§ظ†ط§طھ ط§ظ„ط·ظ„ط¨ ط¨ط§ظ„ظ†طھظٹط¬ط© ط§ظ„ظپط¹ظ„ظٹط©
+ // تحديث بيانات الطلب بالنتيجة الفعلية
  applicantData.inspectionNumber =
  String(actualInspectionNumber);
 
  fillApplicantPreview();
 
- // ط¨ظٹط§ظ†ط§طھ ط§ظ„ط­ط¬ط²
+ // بيانات الحجز
  document.getElementById("bNum").value =
  toArabicDigits(String(bookingNumber));
 
@@ -1656,7 +1656,7 @@ document.getElementById("f1").addEventListener("submit", async e => {
  document.getElementById("agentPhone").value =
  toArabicDigits(p);
 
- // ط­ظپط¸ ط¨ظٹط§ظ†ط§طھ ط§ظ„ط­ط¬ط² ط§ظ„ظپط¹ظ„ظٹط©
+ // ط­ظپط¸ بيانات الحجز ط§ظ„ظپط¹ظ„ظٹط©
  const reservation = {
  nationalId: nationalId,
  phone: p,
@@ -1680,7 +1680,7 @@ document.getElementById("f1").addEventListener("submit", async e => {
  JSON.stringify(reservation)
  );
 
- // ط¥طھظ…ط§ظ… ط§ظ„ط®ط·ظˆط© ط§ظ„ط£ظˆظ„ظ‰ ط¨ط¹ط¯ ظ†ط¬ط§ط­ ط§ظ„ط­ط¬ط² ظپظ‚ط·
+ // إتمام الخطوة الأولى بعد نجاح الحجز فقط
  step1Completed = true;
 
  updatePreviewWatermark();
@@ -1866,7 +1866,7 @@ function validatePreviewAgent() {
 // if (!validatePreviewAgent()) return;
 
 // if (typeof html2pdf === "undefined") {
-// alert("طھط¹ط°ط± طھط­ظ…ظٹظ„ ظ…ظƒطھط¨ط© ط­ظپط¸ PDF.");
+// alert("تعذر تحميل مكتبة حفظ PDF.");
 // return;
 // }
 
@@ -1891,7 +1891,7 @@ function validatePreviewAgent() {
 
 // const options = {
 // margin: [5, 5, 5, 5],
-// filename: "ط·ظ„ط¨_ظ…ظ…ظٹظƒظ†.pdf",
+// filename: "طلب_مميكن.pdf",
 
 // image: {
 // type: "jpeg",
@@ -1924,7 +1924,7 @@ function validatePreviewAgent() {
 
 // } catch (error) {
 // console.error("PDF Error:", error);
-// alert("ط­ط¯ط« ط®ط·ط£ ط£ط«ظ†ط§ط، ط­ظپط¸ ظ…ظ„ظپ PDF.");
+// alert("حدث خطأ أثناء حفظ ملف PDF.");
 
 // } finally {
 // document.body.classList.remove("pdf-mode");
@@ -2365,6 +2365,19 @@ function getWatermarkLines(snapshot) {
   };
 }
 
+function ensureWatermarkDom(container) {
+  if (!container) return null;
+  let layer = container.querySelector("#watermarkLayerPreview");
+  if (!layer) {
+    layer = document.createElement("div");
+    layer.id = "watermarkLayerPreview";
+    layer.className = "watermark-layer";
+    layer.setAttribute("aria-hidden", "true");
+    container.insertBefore(layer, container.firstChild);
+  }
+  return layer;
+}
+
 function renderWatermarkLayers(snapshot) {
   const wm = getWatermarkLines(snapshot);
 
@@ -2373,13 +2386,14 @@ function renderWatermarkLayers(snapshot) {
   if (l2) l2.textContent = wm.line2;
   if (l3) l3.textContent = wm.line3;
 
-  const layer = document.getElementById("watermarkLayerPreview");
+  const container = document.querySelector("#s2 .container");
+  const layer = document.getElementById("watermarkLayerPreview") || ensureWatermarkDom(container);
   if (!layer) return;
 
   const fullText = `${wm.line1}\n${wm.line2}\n${wm.line3}`;
   layer.replaceChildren();
 
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 6; i++) {
     const item = document.createElement("div");
     item.className = "watermark-item";
     item.textContent = fullText;
@@ -2407,25 +2421,32 @@ function getRequestPdfFilename(snapshot) {
 
 function ensureAcknowledgmentNote(container) {
   if (!container) return;
-  let note = container.querySelector(".acknowledgment-sign-note");
-  if (!note) {
-    note = document.createElement("div");
-    note.className = "acknowledgment-sign-note";
-    note.dataset.patchGenerated = "1";
-    note.style.marginTop = "18px";
-    note.style.textAlign = "left";
-    note.style.fontWeight = "bold";
-    note.style.fontSize = "14px";
-    note.textContent = "المقر بما فيه / ....................";
-    container.appendChild(note);
+  container.querySelectorAll(".acknowledgment-sign-note").forEach(n => n.remove());
+  const ackBox = container.querySelector("#ackBox");
+  if (ackBox) {
+    ackBox.style.display = "none";
   }
-  note.style.display = "block";
+  const note = document.createElement("div");
+  note.className = "acknowledgment-sign-note";
+  note.dataset.patchGenerated = "1";
+  note.style.marginTop = "16px";
+  note.style.padding = "10px 14px";
+  note.style.border = "1px solid #cbd5e1";
+  note.style.borderRadius = "8px";
+  note.style.background = "#f8fafc";
+  note.style.textAlign = "left";
+  note.style.fontWeight = "800";
+  note.style.fontSize = "13px";
+  note.style.color = "#003366";
+  note.textContent = "المقر بما فيه / ........................................";
+  container.appendChild(note);
 }
 
 function cleanupAcknowledgmentNote(container) {
   if (!container) return;
-  const note = container.querySelector('.acknowledgment-sign-note[data-patch-generated="1"]');
-  if (note) note.remove();
+  container.querySelectorAll('.acknowledgment-sign-note[data-patch-generated="1"]').forEach(n => n.remove());
+  const ackBox = container.querySelector("#ackBox");
+  if (ackBox) ackBox.style.display = "";
 }
 
 function applySinglePageFit(target) {
@@ -2434,11 +2455,11 @@ function applySinglePageFit(target) {
   const prevTransformOrigin = target.style.transformOrigin;
   const prevWidth = target.style.width;
 
-  const maxSafeHeight = 1040;
+  const maxSafeHeight = 1060;
   const currentHeight = target.scrollHeight || target.offsetHeight || 0;
 
   if (currentHeight > maxSafeHeight) {
-    const ratio = Math.max(0.78, Number((maxSafeHeight / currentHeight).toFixed(3)));
+    const ratio = Math.max(0.58, Number((maxSafeHeight / currentHeight).toFixed(3)));
     target.style.transformOrigin = "top center";
     target.style.transform = `scale(${ratio})`;
     target.style.width = `${(100 / ratio).toFixed(2)}%`;
@@ -2487,6 +2508,7 @@ async function downloadPreviewPdf() {
     if (btn) btn.style.display = "none";
 
     document.body.classList.add("pdf-mode");
+    if (typeof buildPrintValues === "function") buildPrintValues();
     restoreOrder = applyPrintBoxOrder(target);
     restoreFit = applySinglePageFit(target);
 
@@ -2519,6 +2541,7 @@ async function downloadPreviewPdf() {
     restoreFit();
     restoreOrder();
     cleanupAcknowledgmentNote(target);
+    if (typeof clearPrintValues === "function") clearPrintValues();
     setPrintNoticesHidden(false);
     document.body.classList.remove("pdf-mode");
     if (btn) btn.style.display = "";
