@@ -516,10 +516,10 @@ if (alreadyBooked) {
 //     bookingDate === slot.date
 //   );
 // });
-//       console.log("BOOKING ROWS:", JSON.stringify(rows));
+      console.log("BOOKING ROWS:", JSON.stringify(rows));
 
 
-      // const slot = chooseBookingDate(rows, requestType, serviceType);
+      const slot = chooseBookingDate(rows, requestType, serviceType);
 
       const booking = {
         queueNumber: slot.queueNumber,
