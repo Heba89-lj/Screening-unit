@@ -748,3 +748,33 @@ body.pdf-mode #s2 #watermarkLayerPreview {
   align-content: center !important;
   overflow: hidden !important;
 }
+
+
+#mCaseNum,
+.caseNumber,
+.print-field-value {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  max-width: 100% !important;
+}
+
+body.pdf-mode #ackBox,
+body.pdf-mode .ack-box {
+  display: none !important;
+}
+
+body.pdf-mode #s2 .container {
+  overflow: hidden !important;
+}
+
+@media print {
+  #ackBox,
+  .ack-box {
+    display: none !important;
+  }
+  #s2 .container {
+    overflow: hidden !important;
+    padding: 8px 12px !important;
+  }
+}
