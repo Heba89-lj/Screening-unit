@@ -2282,6 +2282,10 @@ function buildPrintValues() {
       firstInp?.closest(".power-row, .power-row-3") ||
       firstInp?.closest(".inline-field") ||
       firstInp;
+    powerInputs.forEach(inp => {
+      const host = inp.closest(".power-row > div, #agentBox .grid-2 > div");
+      if (host) host.classList.add("power-source-item");
+    });
     if (powerContainer) {
       powerContainer.insertAdjacentElement("afterend", row);
     }
@@ -2290,6 +2294,7 @@ function buildPrintValues() {
 
 function clearPrintValues() {
   document.querySelectorAll(".print-field-value, .print-power-row").forEach(n => n.remove());
+  document.querySelectorAll(".power-source-item").forEach(el => el.classList.remove("power-source-item"));
 }
 
 function enforceWrapOnPrintFields(root) {
@@ -2582,7 +2587,12 @@ async function downloadPreviewPdf() {
         useCORS: true,
         backgroundColor: "#ffffff",
         scrollY: 0,
-        windowWidth: target.scrollWidth
+        windowWidth: target.scrollWidth,
+        onclone: (clonedDoc) => {
+          clonedDoc.querySelectorAll("#s2 input, #s2 select, #s2 textarea, #s2 .power-source-item").forEach(el => {
+            el.style.setProperty("display", "none", "important");
+          });
+        }
       },
       pagebreak: { mode: ["avoid-all", "css", "legacy"] },
       jsPDF: {
