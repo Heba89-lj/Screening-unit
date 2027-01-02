@@ -2240,6 +2240,38 @@ function buildPrintValues() {
       el.insertAdjacentElement("afterend", box);
     }
   });
+
+  // تجميع رقم التوكيل وحرف التوكيل وسنة التوكيل في صف واحد في الطباعة و PDF
+  const powerIds = ["pPowerNum", "pPowerLetter", "pPowerYear"];
+  const powerBoxes = powerIds
+    .map(id => {
+      const inp = document.getElementById(id);
+      if (!inp || !inp.nextElementSibling || !inp.nextElementSibling.classList.contains("print-field-value")) return null;
+      const wrap = document.createElement("div");
+      wrap.className = "print-power-item";
+      const lblText =
+        id === "pPowerNum" ? "رقم التوكيل" :
+        id === "pPowerLetter" ? "حرف التوكيل" : "سنة التوكيل";
+      const lbl = document.createElement("div");
+      lbl.className = "print-power-lbl";
+      lbl.textContent = lblText;
+      wrap.appendChild(lbl);
+      wrap.appendChild(inp.nextElementSibling);
+      return wrap;
+    })
+    .filter(Boolean);
+
+  if (powerBoxes.length === 3) {
+    const row = document.createElement("div");
+    row.className = "print-field-value print-power-row";
+    row.style.display = "grid";
+    row.style.gridTemplateColumns = "repeat(3, 1fr)";
+    row.style.gap = "8px";
+    row.style.direction = "rtl";
+    const firstInp = document.getElementById("pPowerNum");
+    powerBoxes.forEach(w => row.appendChild(w));
+    if (firstInp) firstInp.insertAdjacentElement("afterend", row);
+  }
 }
 
 function clearPrintValues() {
@@ -2395,7 +2427,8 @@ function renderWatermarkLayers(snapshot) {
 
   const fullText = `${wm.line1}\n${wm.line2}\n${wm.line3}`;
   layer.replaceChildren();
-  layer.style.display = "grid";
+  const isPdfOrPrint = document.body.classList.contains("pdf-mode");
+  layer.style.display = isPdfOrPrint ? "grid" : "none";
   layer.style.position = "absolute";
   layer.style.inset = "0";
   layer.style.zIndex = "1";
@@ -2434,15 +2467,15 @@ function getRequestPdfFilename(snapshot) {
 
 function ensureAcknowledgmentNote(container) {
   if (!container) return;
-  container.querySelectorAll(".acknowledgment-sign-note").forEach(n => n.remove());
-  const ackBox = document.getElementById("ackBox");
-  if (ackBox) {
-    ackBox.style.setProperty("display", "none", "important");
-  }
+  document.querySelectorAll(".acknowledgment-sign-note").forEach(n => n.remove());
+  document.querySelectorAll("#ackBox, .ack-box").forEach(el => {
+    el.style.setProperty("display", "none", "important");
+    el.classList.add("hidden");
+  });
   const note = document.createElement("div");
   note.className = "acknowledgment-sign-note";
   note.dataset.patchGenerated = "1";
-  note.style.marginTop = "12px";
+  note.style.marginTop = "10px";
   note.style.padding = "8px 12px";
   note.style.border = "1px solid #cbd5e1";
   note.style.borderRadius = "8px";
