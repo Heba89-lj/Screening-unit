@@ -1025,3 +1025,38 @@ body.pdf-mode #s2 .container {
   zoom: 1 !important;
   transform: none !important;
 }
+
+
+/* === v11 Final Clean Sync === */
+#agentBox .power-row,
+#agentBox .power-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  direction: rtl;
+  align-items: start;
+}
+
+@media (max-width: 680px) {
+  #agentBox .power-row,
+  #agentBox .power-row-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+
+body.pdf-mode #s2 .power-source-item,
+body.pdf-mode #s2 input,
+body.pdf-mode #s2 select,
+body.pdf-mode #s2 textarea {
+  display: none !important;
+}
+
+@media print {
+  #s2 .power-source-item,
+  #s2 input,
+  #s2 select,
+  #s2 textarea {
+    display: none !important;
+  }
+}
